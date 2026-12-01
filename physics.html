@@ -3,7 +3,41 @@
 <head>
     <title>BrainPoint - Physics</title>
 </head>
+    <style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f0fff0;
+        margin: 0;
+        padding: 20px;
+    }
 
+    h1 {
+        color: green;
+        text-align: center;
+    }
+
+    h2 {
+        color: darkgreen;
+    }
+
+    p {
+        font-size: 17px;
+    }
+
+    button {
+        background-color: green;
+        color: white;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 8px;
+        margin: 5px;
+        font-size: 16px;
+    }
+
+    button:hover {
+        background-color: darkgreen;
+    }
+</style>
 <body>
 
     <h1>Welcome to Physics</h1>
@@ -30,19 +64,168 @@
 <button onclick="checkAnswer('C')">C. Watt</button>
 
 <p id="result"></p>
+<h2>📝 Administrator Quiz Questions</h2>
 
+<div id="adminPhysicsQuestions">
+    Loading Physics questions...
+</div>
 <script>
 function checkAnswer(answer) {
 
     if (answer === 'B') {
         document.getElementById("result").innerHTML =
         "Correct! Well done!";
+
+        let physicsScore = Number(localStorage.getItem("brainPointPhysicsScore")) || 0;
+
+        physicsScore = physicsScore + 1;
+
+        localStorage.setItem("brainPointPhysicsScore", physicsScore);
+        let history = JSON.parse(
+    localStorage.getItem("brainPointDailyHistory") || "{}"
+);
+
+let dateKey = new Date().getFullYear() + "-" +
+    String(new Date().getMonth() + 1).padStart(2, "0") + "-" +
+    String(new Date().getDate()).padStart(2, "0");
+
+history[dateKey] = (Number(history[dateKey]) || 0) + 1;
+
+localStorage.setItem(
+    "brainPointDailyHistory",
+    JSON.stringify(history)
+);
+        let dailyCompleted = Number(
+        localStorage.getItem("brainPointDailyCompleted")
+        ) || 0;
+
+        let today = new Date().toLocaleDateString();
+        let savedDate = localStorage.getItem("brainPointGoalDate");
+
+    if (savedDate !== today) {
+        dailyCompleted = 0;
+        localStorage.setItem("brainPointGoalDate", today);
+        }
+
+        dailyCompleted++;
+
+        localStorage.setItem("brainPointDailyCompleted", dailyCompleted);
     } else {
         document.getElementById("result").innerHTML =
         "Incorrect. Try again!";
     }
 
 }
+function displayAdminPhysicsQuestions() {
+
+    let questions = JSON.parse(
+        localStorage.getItem("brainPointQuestions")
+    ) || [];
+
+    let physicsQuestions = questions.filter(function(item) {
+        return item.subject === "Physics";
+    });
+
+    let container = document.getElementById("adminPhysicsQuestions");
+
+    container.innerHTML = "";
+
+    if (physicsQuestions.length === 0) {
+        container.textContent =
+            "No administrator Physics questions available yet.";
+        return;
+    }
+
+    physicsQuestions.forEach(function(item, index) {
+
+        let box = document.createElement("div");
+
+        let heading = document.createElement("h3");
+        heading.textContent = "Question " + (index + 1);
+
+        let difficulty = document.createElement("p");
+        difficulty.textContent = "Difficulty: " + item.difficulty;
+
+        let question = document.createElement("p");
+        question.textContent = item.question;
+
+        box.appendChild(heading);
+        box.appendChild(difficulty);
+        box.appendChild(question);
+
+        let options = [
+            ["A", item.optionA],
+            ["B", item.optionB],
+            ["C", item.optionC],
+            ["D", item.optionD]
+        ];
+
+        let buttons = [];
+        let result = document.createElement("p");
+
+        options.forEach(function(option) {
+
+            let button = document.createElement("button");
+            button.textContent = option[0] + ". " + option[1];
+
+            button.onclick = function() {
+
+                let answered = JSON.parse(
+                    localStorage.getItem("brainPointAnsweredAdminPhysics")
+                ) || [];
+
+                let questionKey = item.subject + "::" + item.question;
+
+                if (answered.includes(questionKey)) {
+                    result.textContent =
+                        "You have already answered this question.";
+                    return;
+                }
+
+                if (option[0] === item.correctAnswer) {
+
+                    result.textContent = "Correct! Well done!";
+                    result.style.color = "green";
+
+                    answered.push(questionKey);
+
+                    localStorage.setItem(
+                        "brainPointAnsweredAdminPhysics",
+                        JSON.stringify(answered)
+                    );
+
+                    let physicsScore = Number(
+                        localStorage.getItem("brainPointPhysicsScore")
+                    ) || 0;
+
+                    physicsScore++;
+
+                    localStorage.setItem(
+                        "brainPointPhysicsScore",
+                        physicsScore
+                    );
+
+                    buttons.forEach(function(btn) {
+                        btn.disabled = true;
+                    });
+
+                } else {
+                    result.textContent = "Incorrect. Try again!";
+                    result.style.color = "red";
+                }
+            };
+
+            buttons.push(button);
+            box.appendChild(button);
+        });
+
+        box.appendChild(result);
+        container.appendChild(box);
+
+    });
+}
+
+displayAdminPhysicsQuestions();
 </script>
 
 </body>

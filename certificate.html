@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BrainPoint Certificates</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0fff0;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            color: darkgreen;
+        }
+
+        .certificate {
+            background: white;
+            border: 8px double darkgreen;
+            padding: 30px;
+            margin: 25px auto;
+            max-width: 650px;
+            box-shadow: 0 2px 10px #ccc;
+        }
+
+        .certificate h2 {
+            color: darkgreen;
+        }
+
+        .student-name {
+            font-size: 28px;
+            font-weight: bold;
+            color: green;
+        }
+
+        button {
+            background: darkgreen;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            margin: 8px;
+        }
+        @media print {
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    button,
+    a {
+        display: none;
+    }
+
+    .certificate {
+        box-shadow: none;
+        margin: 20px auto;
+    }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🏆 BrainPoint Certificate Centre</h1>
+
+    <div class="certificate">
+
+        <h2>Certificate of Achievement</h2>
+
+        <p>This certificate is proudly presented to</p>
+
+        <p class="student-name" id="studentName">
+            Student
+        </p>
+
+        <p>For outstanding dedication to learning and academic progress.</p>
+
+        <h3 id="achievement">BrainPoint Achievement</h3>
+
+        <p>Grand Total: <span id="totalScore">0</span></p>
+        <p>Achievement Level: <strong id="achievementLevel">Beginner</strong></p>
+        <p>Date: <span id="certificateDate"></span></p>
+        <p>Certificate ID: <strong id="certificateID"></strong></p>
+        <h3>BrainPoint Education Platform</h3>
+        <hr>
+        <h3>🏅 My Achievement History</h3>
+
+   <div id="achievementHistory">
+              Loading achievements...
+       
+   
+    </div>
+    </div>
+
+    <button onclick="window.print()">
+        🖨️ Print Certificate
+    </button>
+    <br><br>
+
+    <a href="verify-certificate.html">
+    <button>🔍 Verify My Certificate</button>
+    </a>
+    <br><br>
+
+    <a href="dashboard.html">
+        <button>Back to Dashboard</button>
+    </a>
+
+    <script>
+
+        let studentName =
+            localStorage.getItem("studentName") || "Student";
+
+        let mathScore =
+            Number(localStorage.getItem("brainPointTotalScore")) || 0;
+
+        let englishScore =
+            Number(localStorage.getItem("brainPointEnglishScore")) || 0;
+
+        let biologyScore =
+            Number(localStorage.getItem("brainPointBiologyScore")) || 0;
+
+        let physicsScore =
+            Number(localStorage.getItem("brainPointPhysicsScore")) || 0;
+
+        let grandTotal =
+            mathScore + englishScore + biologyScore + physicsScore;
+
+        document.getElementById("studentName").textContent = studentName;
+
+        document.getElementById("totalScore").textContent = grandTotal;
+        let level = "Beginner";
+
+        if (grandTotal >= 80) {
+        level = "Outstanding";
+        } else if (grandTotal >= 60) {
+        level = "Excellent";
+        } else if (grandTotal >= 40) {
+        level = "Improving";
+        }
+
+        document.getElementById("achievementLevel").textContent = level;
+        document.getElementById("certificateDate").textContent =
+            new Date().toLocaleDateString();
+        let certificateID = localStorage.getItem("brainPointCertificateID");
+
+        if (!certificateID) {
+        certificateID = "BP-" + Date.now();
+        localStorage.setItem("brainPointCertificateID", certificateID);
+        }
+
+        document.getElementById("certificateID").textContent =
+        certificateID;
+        let achievement = "Certificate of Participation";
+
+        if (grandTotal >= 80) {
+            achievement = "🏆 BrainPoint Champion";
+        } else if (grandTotal >= 50) {
+            achievement = "🥇 Smart Scholar";
+        } else if (grandTotal >= 25) {
+            achievement = "🥈 Rising Star";
+        } else if (grandTotal >= 10) {
+            achievement = "🥉 First Steps";
+        }
+
+        document.getElementById("achievement").textContent =
+            achievement;
+        let history = "";
+
+        if (grandTotal >= 10) {
+            history += "<p>🥉 First Steps — Unlocked!</p>";
+        }
+
+        if (grandTotal >= 25) {
+        history += "<p>🥈 Rising Star — Unlocked!</p>";
+        }
+
+        if (grandTotal >= 50) {
+        history += "<p>🥇 Smart Scholar — Unlocked!</p>";
+        }
+
+        if (grandTotal >= 80) {
+        history += "<p>🏆 BrainPoint Champion — Unlocked!</p>";
+        }
+
+        document.getElementById("achievementHistory").innerHTML =
+        history || "No achievements unlocked yet. Keep learning!";
+    </script>
+
+</body>
+</html>

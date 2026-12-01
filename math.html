@@ -35,7 +35,7 @@
     }
 
     button:hover {
-        background-color: darkgreen;
+        background-color: blue;
     }
     </style>
 <body>
@@ -300,8 +300,43 @@ function addPoint() {
     localStorage.setItem("brainPointTotalScore", totalScore);
 
     document.getElementById("totalScore").innerHTML = totalScore;
+
+    let dailyCompleted = Number(
+        localStorage.getItem("brainPointDailyCompleted")
+    ) || 0;
+
+    let today = new Date().toLocaleDateString();
+    let savedDate = localStorage.getItem("brainPointGoalDate");
+
+    if (savedDate !== today) {
+        dailyCompleted = 0;
+        localStorage.setItem("brainPointGoalDate", today);
+    }
+
+    dailyCompleted++;
+
+    localStorage.setItem("brainPointDailyCompleted", dailyCompleted);
 }
+    let history = JSON.parse(
+    localStorage.getItem("brainPointDailyHistory") || "{}"
+);
+
+let dateKey = new Date().getFullYear() + "-" +
+    String(new Date().getMonth() + 1).padStart(2, "0") + "-" +
+    String(new Date().getDate()).padStart(2, "0");
+
+history[dateKey] = (Number(history[dateKey]) || 0) + 1;
+
+localStorage.setItem(
+    "brainPointDailyHistory",
+    JSON.stringify(history)
+);
 </script>
+<h2>📝 Administrator Quiz Questions</h2>
+
+<div id="adminMathQuestions">
+    Loading Mathematics questions...
+</div>
 <h2>🏆 BrainPoint Leaderboard</h2>
 <h3>Enter Your Name</h3>
 
@@ -390,6 +425,109 @@ function saveScore() {
 }
 
 displayScores();
+
+function displayAdminMathQuestions() {
+
+    let questions = JSON.parse(
+        localStorage.getItem("brainPointQuestions")
+    ) || [];
+
+    let mathQuestions = questions.filter(function(item) {
+        return item.subject === "Mathematics";
+    });
+
+    let container = document.getElementById("adminMathQuestions");
+
+    container.innerHTML = "";
+
+    if (mathQuestions.length === 0) {
+        container.textContent =
+            "No administrator Mathematics questions available yet.";
+        return;
+    }
+
+    mathQuestions.forEach(function(item, index) {
+
+        let box = document.createElement("div");
+
+        let heading = document.createElement("h3");
+        heading.textContent = "Question " + (index + 1);
+
+        let difficulty = document.createElement("p");
+        difficulty.textContent = "Difficulty: " + item.difficulty;
+
+        let question = document.createElement("p");
+        question.textContent = item.question;
+
+        let result = document.createElement("p");
+
+        box.appendChild(heading);
+        box.appendChild(difficulty);
+        box.appendChild(question);
+
+        let options = [
+            ["A", item.optionA],
+            ["B", item.optionB],
+            ["C", item.optionC],
+            ["D", item.optionD]
+        ];
+
+        let buttons = [];
+
+        options.forEach(function(option) {
+
+            let button = document.createElement("button");
+            button.textContent = option[0] + ". " + option[1];
+
+            button.onclick = function() {
+
+                let answered = JSON.parse(
+                    localStorage.getItem("brainPointAnsweredAdminMath")
+                ) || [];
+
+                let questionKey = item.subject + "::" + item.question;
+
+                if (answered.includes(questionKey)) {
+                    result.textContent = "You have already answered this question.";
+                    return;
+                }
+
+                if (option[0] === item.correctAnswer) {
+
+                    result.textContent = "Correct! Well done!";
+                    result.style.color = "green";
+
+                    answered.push(questionKey);
+
+                    localStorage.setItem(
+                        "brainPointAnsweredAdminMath",
+                        JSON.stringify(answered)
+                    );
+
+                    addPoint();
+
+                    buttons.forEach(function(btn) {
+                        btn.disabled = true;
+                    });
+
+                } else {
+                    result.textContent = "Incorrect. Try again!";
+                    result.style.color = "red";
+                }
+            };
+
+            buttons.push(button);
+            box.appendChild(button);
+        });
+
+        box.appendChild(result);
+        container.appendChild(box);
+
+    });
+}
+
+displayAdminMathQuestions();
+
 </script>
 </body>
 </html>

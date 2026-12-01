@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BrainPoint Admin Login</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            text-align: center;
+            padding: 30px;
+        }
+
+        h1 {
+            color: darkgreen;
+        }
+
+        input {
+            padding: 12px;
+            width: 80%;
+            max-width: 300px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            background-color: darkgreen;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0b4220;
+        }
+
+        a {
+            color: darkgreen;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🔐 BrainPoint Admin Login</h1>
+
+    <h2>Welcome Back, Administrator!</h2>
+
+    <p>Please enter your login details to access the control panel.</p>
+
+    <form id="adminLoginForm">
+
+        <input
+            type="text"
+            id="adminUsername"
+            placeholder="Admin Username"
+            required
+        >
+
+        <br><br>
+
+        <input
+            type="password"
+            id="adminPassword"
+            placeholder="Admin Password"
+            oninput="checkPasswordStrength()"
+            required
+        >
+
+        <p id="passwordStrength"></p>
+
+        <br>
+
+        <button
+            type="button"
+            id="showPasswordButton"
+            onclick="toggleAdminPassword()"
+        >
+            Show Password
+        </button>
+
+        <br><br>
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <p id="message"></p>
+
+    <p>
+        Failed Login Attempts:
+        <span id="failedAttempts">0</span>
+    </p>
+
+    <button type="button" onclick="resetAttempts()">
+        Reset Attempts
+    </button>
+
+    <br><br>
+
+    <a href="index.html">
+        <button type="button">🏠 Back to Homepage</button>
+    </a>
+
+    <script>
+
+        let failedAttempts = 0;
+
+        // Password Strength Checker
+        function checkPasswordStrength() {
+
+            let password = document.getElementById("adminPassword").value;
+            let strength = document.getElementById("passwordStrength");
+
+            if (password.length < 6) {
+
+                strength.innerHTML = "Weak Password";
+                strength.style.color = "red";
+
+            } else if (password.length < 10) {
+
+                strength.innerHTML = "Medium Password";
+                strength.style.color = "orange";
+
+            } else {
+
+                strength.innerHTML = "Strong Password";
+                strength.style.color = "green";
+
+            }
+        }
+
+        // Show and Hide Password
+        function toggleAdminPassword() {
+
+            let password = document.getElementById("adminPassword");
+            let button = document.getElementById("showPasswordButton");
+
+            if (password.type === "password") {
+
+                password.type = "text";
+                button.innerHTML = "Hide Password";
+
+            } else {
+
+                password.type = "password";
+                button.innerHTML = "Show Password";
+
+            }
+        }
+
+        // Reset Failed Login Attempts
+        function resetAttempts() {
+
+            failedAttempts = 0;
+
+            document.getElementById("failedAttempts").innerHTML = 0;
+
+            document.getElementById("message").innerHTML =
+                "Login attempts have been reset.";
+
+        }
+
+        // Admin Login
+        document.getElementById("adminLoginForm").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            let username = document.getElementById("adminUsername").value;
+            let password = document.getElementById("adminPassword").value;
+
+            if (username === "admin" && password === "BrainPoint2026!") {
+
+                sessionStorage.setItem("adminLoggedIn", "true");
+
+                window.location.href = "admin-dashboard.html";
+
+            } else {
+
+                failedAttempts++;
+
+                document.getElementById("failedAttempts").innerHTML =
+                    failedAttempts;
+
+                if (failedAttempts >= 3) {
+
+                    document.getElementById("message").innerHTML =
+                        "⚠️ Warning: Multiple failed login attempts detected!";
+
+                } else {
+
+                    document.getElementById("message").innerHTML =
+                        "Incorrect username or password.";
+
+                }
+
+                document.getElementById("message").style.color = "red";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

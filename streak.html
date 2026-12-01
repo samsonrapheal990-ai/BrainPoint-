@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BrainPoint Learning Streak</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0fff0;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            color: darkgreen;
+        }
+
+        .streak-card {
+            background: white;
+            padding: 30px;
+            margin: 30px auto;
+            max-width: 400px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px #ccc;
+        }
+
+        .streak-number {
+            font-size: 55px;
+            color: green;
+            font-weight: bold;
+        }
+
+        button {
+            background: darkgreen;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🔥 BrainPoint Learning Streak</h1>
+
+    <div class="streak-card">
+        <h2>Your Current Streak</h2>
+
+        <p class="streak-number" id="streakCount">0</p>
+
+        <h3>Consecutive Learning Days</h3>
+
+        <p id="streakMessage"></p>
+    </div>
+
+    <a href="dashboard.html">
+        <button>Back to Dashboard</button>
+    </a>
+
+    <script>
+        function getToday() {
+            let date = new Date();
+
+            let year = date.getFullYear();
+            let month = String(date.getMonth() + 1).padStart(2, "0");
+            let day = String(date.getDate()).padStart(2, "0");
+
+            return year + "-" + month + "-" + day;
+        }
+
+        let today = getToday();
+
+        let lastVisit = localStorage.getItem("brainPointLastVisit");
+        let streak = Number(localStorage.getItem("brainPointStreak")) || 0;
+
+        if (lastVisit !== today) {
+
+            if (lastVisit) {
+                let previousDate = new Date(lastVisit + "T00:00:00");
+                let currentDate = new Date(today + "T00:00:00");
+
+                let difference =
+                    (currentDate - previousDate) / (1000 * 60 * 60 * 24);
+
+                if (difference === 1) {
+                    streak++;
+                } else {
+                    streak = 1;
+                }
+
+            } else {
+                streak = 1;
+            }
+
+            localStorage.setItem("brainPointStreak", streak);
+            localStorage.setItem("brainPointLastVisit", today);
+        }
+
+        document.getElementById("streakCount").textContent = streak;
+
+        document.getElementById("streakMessage").textContent =
+            "Keep learning every day to maintain your streak!";
+    </script>
+
+</body>
+</html>

@@ -4,112 +4,146 @@
 <head>
     <title>BrainPoint Admin Questions</title>
 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <style>
         body {
             font-family: Arial, sans-serif;
             background-color: #f0f4f8;
-            text-align: center;
             padding: 20px;
+            margin: 0;
         }
 
-        h1 {
+        h1, h2, h3 {
             color: darkgreen;
         }
 
-        button {
-            background-color: darkgreen;
-            color: white;
-            padding: 12px 20px;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .section {
+            background: white;
+            padding: 18px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
         }
 
         input, select {
+            width: 100%;
+            box-sizing: border-box;
             padding: 12px;
-            width: 80%;
-            max-width: 350px;
+            margin: 7px 0;
             border: 1px solid #ccc;
             border-radius: 6px;
         }
 
+        button {
+            background: darkgreen;
+            color: white;
+            border: none;
+            padding: 11px 16px;
+            margin: 5px 3px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0b4220;
+        }
+
+        .delete-button {
+            background: #c62828;
+        }
+
         .question-box {
-            background-color: white;
-            padding: 20px;
-            margin: 15px auto;
-            max-width: 450px;
-            border-radius: 10px;
+            background: #f8faf8;
+            border-left: 5px solid darkgreen;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 7px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .stat-box {
+            background: #e7f2e9;
+            padding: 12px;
+            border-radius: 7px;
+        }
+
+        #message, #importMessage {
+            font-weight: bold;
         }
     </style>
 </head>
 
 <body>
 
+<div class="container">
+
     <h1>📝 BrainPoint Question Management</h1>
+    <p>Manage your BrainPoint quiz questions.</p>
 
-    <h2>Add New Question</h2>
+    <button onclick="window.location.href='admin-dashboard.html'">
+        Back to Admin Dashboard
+    </button>
 
-    <div class="question-box">
+    <div class="section">
 
+        <h2>➕ Add New Question</h2>
+
+        <label>Subject</label>
         <select id="subject">
-            <option value="">Choose Subject</option>
+            <option value="">Select Subject</option>
             <option value="Mathematics">Mathematics</option>
             <option value="English">English</option>
             <option value="Biology">Biology</option>
             <option value="Physics">Physics</option>
         </select>
 
-        <br><br>
+        <label>Difficulty</label>
+        <select id="difficulty">
+            <option value="">Select Difficulty</option>
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+        </select>
 
-        <input
-            type="text"
-            id="question"
-            placeholder="Enter question"
-        >
+        <label>Question</label>
+        <input type="text" id="question"
+            placeholder="Enter question">
 
-        <br><br>
+        <label>Option A</label>
+        <input type="text" id="optionA"
+            placeholder="Enter option A">
 
-        <input
-            type="text"
-            id="optionA"
-            placeholder="Option A"
-        >
+        <label>Option B</label>
+        <input type="text" id="optionB"
+            placeholder="Enter option B">
 
-        <br><br>
+        <label>Option C</label>
+        <input type="text" id="optionC"
+            placeholder="Enter option C">
 
-        <input
-            type="text"
-            id="optionB"
-            placeholder="Option B"
-        >
+        <label>Option D</label>
+        <input type="text" id="optionD"
+            placeholder="Enter option D">
 
-        <br><br>
-
-        <input
-            type="text"
-            id="optionC"
-            placeholder="Option C"
-        >
-
-        <br><br>
-
-        <input
-            type="text"
-            id="optionD"
-            placeholder="Option D"
-        >
-
-        <br><br>
-
+        <label>Correct Answer</label>
         <select id="correctAnswer">
-            <option value="">Choose Correct Answer</option>
+            <option value="">Select Correct Answer</option>
             <option value="A">Option A</option>
             <option value="B">Option B</option>
             <option value="C">Option C</option>
             <option value="D">Option D</option>
         </select>
-
-        <br><br>
 
         <button onclick="addQuestion()">Add Question</button>
 
@@ -117,13 +151,554 @@
 
     </div>
 
-    <h2>Saved Questions</h2>
+    <div class="section">
 
-    <div id="questionList"></div>
+        <h2>📊 Question Statistics</h2>
 
-    <script>
-    // We will add the JavaScript functions next.
-    </script>
+        <div class="stats">
+
+            <div class="stat-box">
+                Mathematics: <strong id="mathCount">0</strong>
+            </div>
+
+            <div class="stat-box">
+                English: <strong id="englishCount">0</strong>
+            </div>
+
+            <div class="stat-box">
+                Biology: <strong id="biologyCount">0</strong>
+            </div>
+
+            <div class="stat-box">
+                Physics: <strong id="physicsCount">0</strong>
+            </div>
+
+        </div>
+
+        <h3>
+            Total Questions:
+            <span id="questionCount">0</span>
+        </h3>
+
+    </div>
+
+    <div class="section">
+
+        <h2>🔎 Search and Filter Questions</h2>
+
+        <input
+            type="text"
+            id="questionSearch"
+            placeholder="Search questions..."
+            oninput="displayQuestions()"
+        >
+
+        <label>Filter by Subject</label>
+
+        <select id="subjectFilter"
+            onchange="displayQuestions()">
+
+            <option value="All">All Subjects</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="English">English</option>
+            <option value="Biology">Biology</option>
+            <option value="Physics">Physics</option>
+
+        </select>
+
+        <label>Filter by Difficulty</label>
+
+        <select id="difficultyFilter"
+            onchange="displayQuestions()">
+
+            <option value="All">All Difficulties</option>
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+
+        </select>
+
+    </div>
+
+    <div class="section">
+
+        <h2>📁 Backup Questions</h2>
+
+        <button onclick="exportQuestions()">
+            Export Questions
+        </button>
+
+        <br><br>
+
+        <input type="file" id="importFile" accept=".json">
+
+        <button onclick="importQuestions()">
+            Import Questions
+        </button>
+
+        <p id="importMessage"></p>
+
+        <button class="delete-button"
+            onclick="clearAllQuestions()">
+            Clear All Questions
+        </button>
+
+    </div>
+
+    <div class="section">
+
+        <h2>📚 Saved Questions</h2>
+
+        <div id="questionList">
+            No questions added yet.
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+if (sessionStorage.getItem("adminLoggedIn") !== "true") {
+    window.location.href = "admin-login.html";
+}
+
+function getQuestions() {
+    return JSON.parse(
+        localStorage.getItem("brainPointQuestions")
+    ) || [];
+}
+
+function saveQuestions(questions) {
+    localStorage.setItem(
+        "brainPointQuestions",
+        JSON.stringify(questions)
+    );
+}
+
+function addQuestion() {
+
+    let subject = document.getElementById("subject").value;
+    let difficulty = document.getElementById("difficulty").value;
+    let question = document.getElementById("question").value.trim();
+
+    let optionA = document.getElementById("optionA").value.trim();
+    let optionB = document.getElementById("optionB").value.trim();
+    let optionC = document.getElementById("optionC").value.trim();
+    let optionD = document.getElementById("optionD").value.trim();
+
+    let correctAnswer =
+        document.getElementById("correctAnswer").value;
+
+    let message = document.getElementById("message");
+
+    if (
+        !subject || !difficulty || !question ||
+        !optionA || !optionB || !optionC ||
+        !optionD || !correctAnswer
+    ) {
+        message.textContent = "Please complete all fields.";
+        message.style.color = "red";
+        return;
+    }
+
+    let questions = getQuestions();
+
+    let duplicate = questions.some(function(item) {
+        return item.subject === subject &&
+            item.question.toLowerCase() === question.toLowerCase();
+    });
+
+    if (duplicate) {
+        message.textContent = "This question already exists!";
+        message.style.color = "red";
+        return;
+    }
+
+    let newQuestion = {
+        subject: subject,
+        difficulty: difficulty,
+        question: question,
+        optionA: optionA,
+        optionB: optionB,
+        optionC: optionC,
+        optionD: optionD,
+        correctAnswer: correctAnswer
+    };
+
+    questions.push(newQuestion);
+    saveQuestions(questions);
+
+    message.textContent = "Question added successfully!";
+    message.style.color = "green";
+
+    document.getElementById("subject").value = "";
+    document.getElementById("difficulty").value = "";
+    document.getElementById("question").value = "";
+    document.getElementById("optionA").value = "";
+    document.getElementById("optionB").value = "";
+    document.getElementById("optionC").value = "";
+    document.getElementById("optionD").value = "";
+    document.getElementById("correctAnswer").value = "";
+
+    displayQuestions();
+}
+
+function displayQuestions() {
+
+    let questions = getQuestions();
+
+    let subjectFilter =
+        document.getElementById("subjectFilter").value;
+
+    let difficultyFilter =
+        document.getElementById("difficultyFilter").value;
+
+    let searchText =
+        document.getElementById("questionSearch").value.toLowerCase();
+
+    let questionList =
+        document.getElementById("questionList");
+
+    document.getElementById("mathCount").textContent =
+        questions.filter(item => item.subject === "Mathematics").length;
+
+    document.getElementById("englishCount").textContent =
+        questions.filter(item => item.subject === "English").length;
+
+    document.getElementById("biologyCount").textContent =
+        questions.filter(item => item.subject === "Biology").length;
+
+    document.getElementById("physicsCount").textContent =
+        questions.filter(item => item.subject === "Physics").length;
+
+    document.getElementById("questionCount").textContent =
+        questions.length;
+
+    questionList.innerHTML = "";
+
+    let filteredQuestions = questions.map(function(item, index) {
+        return {
+            question: item,
+            originalIndex: index
+        };
+    }).filter(function(entry) {
+
+        let item = entry.question;
+
+        let matchesSubject =
+            subjectFilter === "All" ||
+            item.subject === subjectFilter;
+
+        let matchesDifficulty =
+            difficultyFilter === "All" ||
+            item.difficulty === difficultyFilter;
+
+        let matchesSearch =
+            item.question.toLowerCase().includes(searchText);
+
+        return matchesSubject &&
+            matchesDifficulty &&
+            matchesSearch;
+    });
+
+    if (filteredQuestions.length === 0) {
+        questionList.textContent =
+            questions.length === 0
+                ? "No questions added yet."
+                : "No matching questions found.";
+        return;
+    }
+
+    filteredQuestions.forEach(function(entry) {
+
+        let item = entry.question;
+        let index = entry.originalIndex;
+
+        let box = document.createElement("div");
+        box.className = "question-box";
+
+        let title = document.createElement("h3");
+        title.textContent = item.subject;
+
+        let difficulty = document.createElement("p");
+        difficulty.textContent =
+            "Difficulty: " + item.difficulty;
+
+        let questionText = document.createElement("p");
+        questionText.textContent = item.question;
+
+        let options = document.createElement("p");
+        options.textContent =
+            "A: " + item.optionA +
+            " | B: " + item.optionB +
+            " | C: " + item.optionC +
+            " | D: " + item.optionD;
+
+        let answer = document.createElement("p");
+        answer.textContent =
+            "Correct Answer: " + item.correctAnswer;
+
+        let deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete Question";
+        deleteButton.className = "delete-button";
+
+        deleteButton.onclick = function() {
+            deleteQuestion(index);
+        };
+
+        let editButton = document.createElement("button");
+        editButton.textContent = "Edit Question";
+
+        editButton.onclick = function() {
+            editQuestion(index);
+        };
+
+        box.appendChild(title);
+        box.appendChild(difficulty);
+        box.appendChild(questionText);
+        box.appendChild(options);
+        box.appendChild(answer);
+        box.appendChild(deleteButton);
+        box.appendChild(editButton);
+
+        questionList.appendChild(box);
+
+    });
+}
+
+function deleteQuestion(index) {
+
+    let confirmDelete = confirm(
+        "Are you sure you want to delete this question?"
+    );
+
+    if (!confirmDelete) {
+        return;
+    }
+
+    let questions = getQuestions();
+
+    questions.splice(index, 1);
+
+    saveQuestions(questions);
+
+    displayQuestions();
+}
+
+function editQuestion(index) {
+
+    let questions = getQuestions();
+    let item = questions[index];
+
+    let newSubject = prompt(
+        "Enter subject:",
+        item.subject
+    );
+
+    if (newSubject === null) return;
+
+    let newDifficulty = prompt(
+        "Enter difficulty: Easy, Medium or Hard",
+        item.difficulty
+    );
+
+    if (newDifficulty === null) return;
+
+    let newQuestion = prompt(
+        "Enter question:",
+        item.question
+    );
+
+    if (newQuestion === null) return;
+
+    let newA = prompt("Enter Option A:", item.optionA);
+    if (newA === null) return;
+
+    let newB = prompt("Enter Option B:", item.optionB);
+    if (newB === null) return;
+
+    let newC = prompt("Enter Option C:", item.optionC);
+    if (newC === null) return;
+
+    let newD = prompt("Enter Option D:", item.optionD);
+    if (newD === null) return;
+
+    let newAnswer = prompt(
+        "Enter correct answer: A, B, C or D",
+        item.correctAnswer
+    );
+
+    if (newAnswer === null) return;
+
+    newSubject = newSubject.trim();
+    newDifficulty = newDifficulty.trim();
+    newQuestion = newQuestion.trim();
+    newAnswer = newAnswer.trim().toUpperCase();
+
+    if (!["Mathematics", "English", "Biology", "Physics"].includes(newSubject)) {
+        alert("Please enter a valid subject.");
+        return;
+    }
+
+    if (!["Easy", "Medium", "Hard"].includes(newDifficulty)) {
+        alert("Difficulty must be Easy, Medium or Hard.");
+        return;
+    }
+
+    if (!newQuestion || !newA.trim() || !newB.trim() ||
+        !newC.trim() || !newD.trim()) {
+        alert("Question and options cannot be empty.");
+        return;
+    }
+
+    if (!["A", "B", "C", "D"].includes(newAnswer)) {
+        alert("Correct answer must be A, B, C or D.");
+        return;
+    }
+
+    let duplicate = questions.some(function(question, i) {
+        return i !== index &&
+            question.subject === newSubject &&
+            question.question.toLowerCase() === newQuestion.toLowerCase();
+    });
+
+    if (duplicate) {
+        alert("Another question with this subject and wording already exists.");
+        return;
+    }
+
+    questions[index] = {
+        subject: newSubject,
+        difficulty: newDifficulty,
+        question: newQuestion,
+        optionA: newA.trim(),
+        optionB: newB.trim(),
+        optionC: newC.trim(),
+        optionD: newD.trim(),
+        correctAnswer: newAnswer
+    };
+
+    saveQuestions(questions);
+
+    alert("Question updated successfully!");
+
+    displayQuestions();
+}
+
+function clearAllQuestions() {
+
+    let confirmClear = confirm(
+        "Are you sure you want to delete ALL saved questions?"
+    );
+
+    if (confirmClear) {
+        localStorage.removeItem("brainPointQuestions");
+
+        displayQuestions();
+
+        alert("All questions have been cleared!");
+    }
+}
+
+function exportQuestions() {
+
+    let questions = getQuestions();
+
+    if (questions.length === 0) {
+        alert("There are no questions to export.");
+        return;
+    }
+
+    let data = JSON.stringify(questions, null, 4);
+
+    let file = new Blob([data], {
+        type: "application/json"
+    });
+
+    let url = URL.createObjectURL(file);
+
+    let link = document.createElement("a");
+
+    link.href = url;
+    link.download = "BrainPoint-Questions.json";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    URL.revokeObjectURL(url);
+
+    alert("Questions exported successfully!");
+}
+
+function importQuestions() {
+
+    let fileInput = document.getElementById("importFile");
+    let message = document.getElementById("importMessage");
+
+    if (fileInput.files.length === 0) {
+        message.textContent = "Please select a JSON file.";
+        message.style.color = "red";
+        return;
+    }
+
+    let file = fileInput.files[0];
+    let reader = new FileReader();
+
+    reader.onload = function(event) {
+
+        try {
+
+            let importedQuestions =
+                JSON.parse(event.target.result);
+
+            if (!Array.isArray(importedQuestions)) {
+                throw new Error("Invalid file");
+            }
+
+            let validQuestions = importedQuestions.every(function(item) {
+
+                return item &&
+                    ["Mathematics", "English", "Biology", "Physics"].includes(item.subject) &&
+                    ["Easy", "Medium", "Hard"].includes(item.difficulty) &&
+                    typeof item.question === "string" &&
+                    typeof item.optionA === "string" &&
+                    typeof item.optionB === "string" &&
+                    typeof item.optionC === "string" &&
+                    typeof item.optionD === "string" &&
+                    ["A", "B", "C", "D"].includes(item.correctAnswer);
+
+            });
+
+            if (!validQuestions) {
+                throw new Error("Invalid question data");
+            }
+
+            saveQuestions(importedQuestions);
+
+            displayQuestions();
+
+            message.textContent =
+                "Questions imported successfully!";
+
+            message.style.color = "green";
+
+        } catch (error) {
+
+            message.textContent =
+                "Invalid JSON backup file.";
+
+            message.style.color = "red";
+        }
+    };
+
+    reader.readAsText(file);
+}
+
+displayQuestions();
+
+</script>
 
 </body>
 </html>

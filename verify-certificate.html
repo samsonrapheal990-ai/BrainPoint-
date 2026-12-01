@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BrainPoint Certificate Verification</title>
+</head>
+
+<body>
+
+    <h1>🔍 Verify BrainPoint Certificate</h1>
+
+    <p>Enter your Certificate ID:</p>
+
+    <input type="text" id="certificateID"
+        placeholder="Enter Certificate ID">
+
+    <button onclick="verifyCertificate()">
+        Verify Certificate
+    </button>
+
+    <p id="result"></p>
+
+    <script>
+        function verifyCertificate() {
+            let enteredID =
+                document.getElementById("certificateID").value.trim();
+
+            let savedID =
+                localStorage.getItem("brainPointCertificateID");
+
+            let result = document.getElementById("result");
+
+            if (enteredID === "") {
+                result.textContent = "Please enter a Certificate ID.";
+                result.style.color = "red";
+            } else if (savedID && enteredID === savedID) {
+                result.textContent =
+                    "Certificate ID matches this browser's saved record. Demo verification only.";
+                result.style.color = "green";
+            } else {
+                result.textContent =
+                    "Certificate ID not found in this browser.";
+                result.style.color = "red";
+            }
+        }
+    </script>
+
+</body>
+</html>

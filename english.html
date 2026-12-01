@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<>
+<html>
 <head>
     <title>BrainPoint - English</title>
 </head>
@@ -31,11 +31,11 @@
         border: none;
         border-radius: 8px;
         margin: 5px;
-        font-size: 16px;
+        font-size: 13px;
     }
 
     button:hover {
-        background-color: darkgreen;
+        background-color: blue;
     }
     </style>
 <body>
@@ -64,9 +64,12 @@
     <button onclick="checkAnswer('C')">C. Teacher</button>
 
     <p id="result"></p>
+    <h2>📝 Administrator Quiz Questions</h2>
 
+    <div id="adminEnglishQuestions">
+    Loading English questions...
+</div>
     <script>
-// @ts-nocheck
 
 function checkAnswer(answer) {
 
@@ -75,17 +78,155 @@ function checkAnswer(answer) {
         "Correct! Well done!";
 
         let englishScore = Number(localStorage.getItem("brainPointEnglishScore")) || 0;
+        let dailyCompleted = Number(
+        localStorage.getItem("brainPointDailyCompleted")
+        ) || 0;
 
+        let today = new Date().toLocaleDateString();
+        let savedDate = localStorage.getItem("brainPointGoalDate");
+
+        if (savedDate !== today) {
+        dailyCompleted = 0;
+        localStorage.setItem("brainPointGoalDate", today);
+        }
+
+        dailyCompleted++;
+
+        localStorage.setItem("brainPointDailyCompleted", dailyCompleted);
         englishScore = englishScore + 1;
 
         localStorage.setItem("brainPointEnglishScore", englishScore);
+        let history = JSON.parse(
+    localStorage.getItem("brainPointDailyHistory") || "{}"
+);
 
+let dateKey = new Date().getFullYear() + "-" +
+    String(new Date().getMonth() + 1).padStart(2, "0") + "-" +
+    String(new Date().getDate()).padStart(2, "0");
+
+history[dateKey] = (Number(history[dateKey]) || 0) + 1;
+
+localStorage.setItem(
+    "brainPointDailyHistory",
+    JSON.stringify(history)
+);
     } else {
         document.getElementById("result").innerHTML =
         "Incorrect. Try again!";
     }
 
 }
+   function displayAdminEnglishQuestions() {
+
+    let questions = JSON.parse(
+        localStorage.getItem("brainPointQuestions")
+    ) || [];
+
+    let englishQuestions = questions.filter(function(item) {
+        return item.subject === "English";
+    });
+
+    let container = document.getElementById("adminEnglishQuestions");
+
+    container.innerHTML = "";
+
+    if (englishQuestions.length === 0) {
+        container.textContent =
+            "No administrator English questions available yet.";
+        return;
+    }
+
+    englishQuestions.forEach(function(item, index) {
+
+        let box = document.createElement("div");
+
+        let heading = document.createElement("h3");
+        heading.textContent = "Question " + (index + 1);
+
+        let difficulty = document.createElement("p");
+        difficulty.textContent = "Difficulty: " + item.difficulty;
+
+        let question = document.createElement("p");
+        question.textContent = item.question;
+
+        box.appendChild(heading);
+        box.appendChild(difficulty);
+        box.appendChild(question);
+
+        let options = [
+            ["A", item.optionA],
+            ["B", item.optionB],
+            ["C", item.optionC],
+            ["D", item.optionD]
+        ];
+
+        let buttons = [];
+
+        options.forEach(function(option) {
+
+            let button = document.createElement("button");
+            button.textContent = option[0] + ". " + option[1];
+
+            button.onclick = function() {
+
+                let answered = JSON.parse(
+                    localStorage.getItem("brainPointAnsweredAdminEnglish")
+                ) || [];
+
+                let questionKey = item.subject + "::" + item.question;
+
+                if (answered.includes(questionKey)) {
+                    result.textContent =
+                        "You have already answered this question.";
+                    return;
+                }
+
+                if (option[0] === item.correctAnswer) {
+
+                    result.textContent = "Correct! Well done!";
+                    result.style.color = "green";
+
+                    answered.push(questionKey);
+
+                    localStorage.setItem(
+                        "brainPointAnsweredAdminEnglish",
+                        JSON.stringify(answered)
+                    );
+
+                    let englishScore = Number(
+                        localStorage.getItem("brainPointEnglishScore")
+                    ) || 0;
+
+                    englishScore++;
+
+                    localStorage.setItem(
+                        "brainPointEnglishScore",
+                        englishScore
+                    );
+
+                    buttons.forEach(function(btn) {
+                        btn.disabled = true;
+                    });
+
+                } else {
+                    result.textContent = "Incorrect. Try again!";
+                    result.style.color = "red";
+                }
+            };
+
+            buttons.push(button);
+            box.appendChild(button);
+        });
+
+        let result = document.createElement("p");
+        box.appendChild(result);
+
+        container.appendChild(box);
+
+    });
+}
+
+displayAdminEnglishQuestions();
     </script>
   
 </body>

@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BrainPoint Achievements</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0fff0;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            color: darkgreen;
+        }
+
+        .achievement {
+            background: white;
+            padding: 20px;
+            margin: 15px auto;
+            max-width: 450px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ccc;
+        }
+
+        button {
+            background: darkgreen;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🏆 My BrainPoint Achievements</h1>
+
+    <p>Track your learning milestones!</p>
+
+    <div id="achievementList"></div>
+
+    <br>
+
+    <a href="dashboard.html">
+        <button>Back to Dashboard</button>
+    </a>
+
+    <script>
+        let math = Number(localStorage.getItem("brainPointTotalScore")) || 0;
+        let english = Number(localStorage.getItem("brainPointEnglishScore")) || 0;
+        let biology = Number(localStorage.getItem("brainPointBiologyScore")) || 0;
+        let physics = Number(localStorage.getItem("brainPointPhysicsScore")) || 0;
+
+        let total = math + english + biology + physics;
+
+        let achievements = [
+            {name: "🥉 First Steps", points: 10},
+            {name: "🥈 Rising Star", points: 25},
+            {name: "🥇 Smart Scholar", points: 50},
+            {name: "🏆 BrainPoint Champion", points: 80}
+        ];
+
+        let output = "";
+
+        achievements.forEach(function(item) {
+            let status = total >= item.points
+                ? "✅ Unlocked!"
+                : "🔒 Locked";
+
+            output += `
+                <div class="achievement">
+                    <h2>${item.name}</h2>
+                    <p>Required points: ${item.points}</p>
+                    <p>Your Grand Total: ${total}</p>
+                    <h3>${status}</h3>
+                </div>
+            `;
+        });
+
+        document.getElementById("achievementList").innerHTML = output;
+    </script>
+
+</body>
+</html>

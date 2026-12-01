@@ -56,8 +56,8 @@
     <form id="registrationForm">
       <p id="message"></p>
         <input type="text" id="fullName" placeholder="Full Name" required>
-
-        <input type="email" placeholder="Email Address" required>
+        <br><br>
+        <input type="email" id="email" placeholder="Email Address" required>    
 
         <input type="password" placeholder="Create Password" required>
 
@@ -69,13 +69,15 @@
 document.getElementById("registrationForm").addEventListener("submit", function(event) {
     event.preventDefault();
     let fullName = document.getElementById("fullName").value;
+    let email = document.getElementById("email").value.trim();
 
+localStorage.setItem("studentEmail", email);
 localStorage.setItem("studentFullName", fullName);
     document.getElementById("message").innerHTML =
         "Registration form completed successfully!";
 
     document.getElementById("message").style.color = "green";
-          window.location.href = "login.html";
+          window.location.href = "verify-email.html";
 });
 </script>
 </body>

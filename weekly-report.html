@@ -1,0 +1,343 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BrainPoint Weekly Report</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0fff0;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            color: darkgreen;
+        }
+
+        .report-card {
+            background: white;
+            padding: 20px;
+            margin: 15px auto;
+            max-width: 450px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ccc;
+        }
+
+        .number {
+            font-size: 30px;
+            color: green;
+            font-weight: bold;
+        }
+
+        button {
+            background: darkgreen;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+        }
+        #weeklyChart {
+            display: flex;
+            align-items: end;
+             justify-content: space-around;
+            gap: 8px;
+            height: 200px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .chart-bar {
+            background: darkgreen;
+            width: 30px;
+            min-height: 3px;
+            border-radius: 5px 5px 0 0;
+        }
+
+        .chart-day {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: end;
+            height: 100%;
+            flex: 1;
+            font-size: 12px;
+        }
+
+        .chart-count {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        @media print {
+        body {
+            background: white;
+            padding: 10px;
+        }
+
+        button {
+            display: none;
+        }
+
+        .report-card {
+            box-shadow: none;
+            border: 1px solid #ccc;
+            break-inside: avoid;
+        }
+
+        h1 {
+            color: darkgreen;
+        }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>📊 Weekly Learning Report</h1>
+    <button onclick="window.print()">
+    📥 Download Weekly Report (PDF)
+    </button>
+    <div class="report-card">
+    <h2>📚 Subject Performance</h2>
+    <div class="report-card">
+    <h2>💡 Improvement Tips</h2>
+    <div class="report-card">
+    <h2>📈 Weekly Improvement</h2>
+    <div class="report-card">
+    <h2>🎯 Study Recommendations</h2>
+
+    <p id="studyRecommendation">
+        Your personalised study recommendations will appear here.
+    </p>
+    </div>
+    <p>This Week:
+        <strong id="thisWeek">0</strong>
+    </p>
+
+    <p>Last Week:
+        <strong id="lastWeek">0</strong>
+    </p>
+
+    <h3 id="weeklyComparison">
+        Waiting for comparison...
+    </h3>
+    </div>
+    <p id="improvementTip">
+        Your learning tips will appear here.
+    </p>
+    </div>
+    <p>Mathematics: <strong id="mathScore">0</strong></p>
+
+    <p>English: <strong id="englishScore">0</strong></p>
+
+    <p>Biology: <strong id="biologyScore">0</strong></p>
+    <p>Physics: <strong id="physicsScore">0</strong></p>
+
+    <h3>Grand Total: <span id="grandTotal">0</span></h3>
+    <h3>
+    Performance Level:
+    <span id="performanceLevel">Beginner</span>
+    </h3>
+    </div>
+ 
+    <div class="report-card">
+        <h2>Weekly Total</h2>
+        <p class="number" id="weeklyTotal">0</p>
+        <p>Questions answered this week</p>
+    </div>
+
+    <div class="report-card">
+        <h2>Daily Average</h2>
+        <p class="number" id="dailyAverage">0</p>
+        <p>Questions per day</p>
+    </div>
+
+    <div class="report-card">
+        <h2>Best Learning Day</h2>
+        <p id="bestDay">Not available yet</p>
+    </div>
+
+    <div class="report-card">
+        <h2>Last Seven Days</h2>
+     <div id="dailyHistory"></div>
+        <h3>📈 Weekly Activity Chart</h3>
+
+    <div id="weeklyChart"></div>
+    </div>
+
+    <a href="dashboard.html">
+        <button>Back to Dashboard</button>
+    </a>
+    <script>
+        let mathScore =
+        Number(localStorage.getItem("brainPointTotalScore")) || 0;
+
+        let englishScore =
+        Number(localStorage.getItem("brainPointEnglishScore")) || 0;
+
+        let biologyScore =
+        Number(localStorage.getItem("brainPointBiologyScore")) || 0;
+
+        let physicsScore =
+        Number(localStorage.getItem("brainPointPhysicsScore")) || 0;
+
+        let grandTotal =
+        mathScore + englishScore + biologyScore + physicsScore;
+
+        document.getElementById("mathScore").textContent = mathScore;
+        document.getElementById("englishScore").textContent = englishScore;
+        document.getElementById("biologyScore").textContent = biologyScore;
+        document.getElementById("physicsScore").textContent = physicsScore;
+        document.getElementById("grandTotal").textContent = grandTotal;
+        let level = "Beginner";
+
+        if (grandTotal >= 80) {
+            level = "Outstanding";
+        } else if (grandTotal >= 60) {
+            level = "Excellent";
+        } else if (grandTotal >= 40) {
+            level = "Improving";
+        }
+
+        document.getElementById("performanceLevel").textContent = level;
+        let subjects = [
+           { name: "Mathematics", score: mathScore },
+           { name: "English", score: englishScore },
+          { name: "Biology", score: biologyScore },
+          { name: "Physics", score: physicsScore }
+        ];
+
+        subjects.sort(function(a, b) {
+            return a.score - b.score;
+        });
+
+        let lowestSubject = subjects[0];
+
+        document.getElementById("improvementTip").textContent =
+          "Your lowest-scoring subject is " + lowestSubject.name +
+           ". Current score: " + lowestSubject.score +
+          ". Spend more time practising " + lowestSubject.name +
+          " to improve your performance!";
+        let lastWeekTotal = 0;
+
+        for (let i = 13; i >= 7; i--) {
+        let date = new Date();
+          date.setDate(date.getDate() - i);
+
+        let year = date.getFullYear();
+        let month = String(date.getMonth() + 1).padStart(2, "0");
+        let day = String(date.getDate()).padStart(2, "0");
+
+        let dateKey = year + "-" + month + "-" + day;
+
+          lastWeekTotal += Number(history[dateKey]) || 0;
+        }
+
+        document.getElementById("thisWeek").textContent = weeklyTotal;
+
+        document.getElementById("lastWeek").textContent = lastWeekTotal;
+
+        let comparison = "";
+
+        if (weeklyTotal > lastWeekTotal) {
+           comparison = "🎉 Great! Your learning activity has improved!";
+        } else if (weeklyTotal < lastWeekTotal) {
+            comparison = "Keep practising! You answered fewer questions this week.";
+        } else {
+            comparison = "Your learning activity stayed the same.";
+        }
+
+        document.getElementById("weeklyComparison").textContent = comparison;
+        let recommendation = "";
+
+        if (lowestSubject.score < 10) {
+          recommendation = "Start with " + lowestSubject.name +
+            ". Review the basic lessons and practise 5 questions daily.";
+        } else if (lowestSubject.score < 30) {
+           recommendation = "Focus on " + lowestSubject.name +
+            ". Practise 10 questions daily and review your mistakes.";
+        } else {
+          recommendation = "Keep improving in " + lowestSubject.name +
+            ". Try more challenging questions to strengthen your skills.";
+        }
+
+        document.getElementById("studyRecommendation").textContent =
+          recommendation;
+        let history = JSON.parse(
+            localStorage.getItem("brainPointDailyHistory") || "{}"
+        );
+
+        let weeklyTotal = 0;
+        let bestCount = 0;
+        let bestDay = "Not available yet";
+        let daysWithActivity = 0;
+        let output = "";
+
+        for (let i = 6; i >= 0; i--) {
+            let date = new Date();
+            date.setDate(date.getDate() - i);
+
+            let year = date.getFullYear();
+            let month = String(date.getMonth() + 1).padStart(2, "0");
+            let day = String(date.getDate()).padStart(2, "0");
+
+            let dateKey = year + "-" + month + "-" + day;
+            let count = Number(history[dateKey]) || 0;
+
+            weeklyTotal += count;
+
+            if (count > 0) {
+                daysWithActivity++;
+            }
+
+            if (count > bestCount) {
+                bestCount = count;
+                bestDay = date.toDateString();
+            }
+
+            output += "<p>" + date.toDateString() +
+                ": <strong>" + count + "</strong> questions</p>";
+        }
+
+        document.getElementById("weeklyTotal").textContent =
+            weeklyTotal;
+
+        document.getElementById("dailyAverage").textContent =
+            (weeklyTotal / 7).toFixed(1);
+
+        document.getElementById("bestDay").textContent =
+            bestCount > 0 ? bestDay + " (" + bestCount + " questions)" :
+            "No activity recorded yet";
+
+        document.getElementById("dailyHistory").innerHTML = output;
+            let chartOutput = "";
+
+        for (let i = 6; i >= 0; i--) {
+            let date = new Date();
+            date.setDate(date.getDate() - i);
+
+            let year = date.getFullYear();
+            let month = String(date.getMonth() + 1).padStart(2, "0");
+            let day = String(date.getDate()).padStart(2, "0");
+
+            let dateKey = year + "-" + month + "-" + day;
+            let count = Number(history[dateKey]) || 0;
+
+            let barHeight = Math.max(count * 10, 3);
+
+            chartOutput += `
+        <div class="chart-day">
+            <span class="chart-count">${count}</span>
+            <div class="chart-bar" style="height: ${barHeight}px;"></div>
+            <span>${date.getDate()}/${date.getMonth() + 1}</span>
+        </div>
+        `;
+        }
+
+        document.getElementById("weeklyChart").innerHTML = chartOutput;
+    </script>
+
+</body>
+</html>

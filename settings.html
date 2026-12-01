@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BrainPoint Settings</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #f0f4f8;
+            padding: 20px;
+        }
+
+        h1 {
+            color: darkgreen;
+        }
+
+        input {
+            padding: 12px;
+            width: 80%;
+            max-width: 300px;
+        }
+
+        button {
+            background-color: darkgreen;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            margin: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>⚙️ Student Settings</h1>
+
+    <h3>Update Student Name</h3>
+    <input type="text" id="newName" placeholder="Enter new name">
+
+    <br><br>
+
+    <button onclick="updateName()">Update Name</button>
+
+    <h3>Update Email Address</h3>
+    <input type="email" id="newEmail" placeholder="Enter new email">
+
+    <br><br>
+
+    <button onclick="updateEmail()">Update Email</button>
+
+    <h3>📧 Email Verification Status</h3>
+    <p id="verificationStatus">Checking...</p>
+
+    <br>
+
+    <a href="dashboard.html">
+        <button>Back to Dashboard</button>
+    </a>
+
+    <button onclick="logout()">Logout</button>
+
+    <p id="message"></p>
+
+    <script>
+
+        function updateName() {
+            let name = document.getElementById("newName").value.trim();
+
+            if (name === "") {
+                document.getElementById("message").innerHTML =
+                    "Please enter your name.";
+                return;
+            }
+
+            localStorage.setItem("studentFullName", name);
+            localStorage.setItem("studentName", name);
+
+            document.getElementById("message").innerHTML =
+                "Name updated successfully!";
+        }
+
+        function updateEmail() {
+            let email = document.getElementById("newEmail").value.trim();
+
+            if (email === "") {
+                document.getElementById("message").innerHTML =
+                    "Please enter your email.";
+                return;
+            }
+
+            localStorage.setItem("studentEmail", email);
+            localStorage.setItem("emailVerified", "false");
+
+            document.getElementById("message").innerHTML =
+                "Email updated. Please verify your new email.";
+            
+            document.getElementById("verificationStatus").innerHTML =
+                "Not Verified";
+        }
+
+        function logout() {
+            localStorage.removeItem("studentName");
+            window.location.href = "login.html";
+        }
+
+        let verified = localStorage.getItem("emailVerified");
+
+        if (verified === "true") {
+            document.getElementById("verificationStatus").innerHTML =
+                "✅ Verified (real)";
+        } else {
+            document.getElementById("verificationStatus").innerHTML =
+                "❌ Not Verified";
+        }
+
+    </script>
+
+</body>
+</html>

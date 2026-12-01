@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BrainPoint Daily Goals</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0fff0;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            color: darkgreen;
+        }
+
+        .goal-card {
+            background: white;
+            padding: 25px;
+            margin: 25px auto;
+            max-width: 450px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px #ccc;
+        }
+
+        input {
+            padding: 12px;
+            width: 70%;
+            margin: 10px;
+        }
+
+        button {
+            background: darkgreen;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            margin: 8px;
+        }
+
+        progress {
+            width: 100%;
+            height: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🎯 Daily Learning Goals</h1>
+
+    <div class="goal-card">
+
+        <h2>Set Your Daily Question Goal</h2>
+
+        <input
+            type="number"
+            id="dailyGoal"
+            min="1"
+            max="100"
+            placeholder="Example: 10">
+
+        <br>
+
+        <button onclick="saveGoal()">Save Goal</button>
+
+        <hr>
+
+        <h2>Today's Progress</h2>
+
+        <p>Questions answered: <span id="completed">0</span></p>
+
+        <p>Daily target: <span id="target">0</span></p>
+
+        <progress id="goalProgress" value="0" max="10"></progress>
+
+        <p id="goalMessage"></p>
+
+    </div>
+
+    <a href="dashboard.html">
+        <button>Back to Dashboard</button>
+    </a>
+
+    <script>
+        let goal = Number(localStorage.getItem("brainPointDailyGoal")) || 10;
+
+        let completed = Number(localStorage.getItem("brainPointDailyCompleted")) || 0;
+
+        let savedDate = localStorage.getItem("brainPointGoalDate");
+
+        let today = new Date().toLocaleDateString();
+
+        if (savedDate !== today) {
+            completed = 0;
+            localStorage.setItem("brainPointDailyCompleted", 0);
+            localStorage.setItem("brainPointGoalDate", today);
+        }
+
+        document.getElementById("dailyGoal").value = goal;
+
+        function displayGoal() {
+            document.getElementById("completed").textContent = completed;
+            document.getElementById("target").textContent = goal;
+
+            let progress = document.getElementById("goalProgress");
+
+            progress.max = goal;
+            progress.value = Math.min(completed, goal);
+
+            document.getElementById("goalMessage").textContent =
+                completed >= goal
+                ? "🎉 Daily goal completed! Well done!"
+                : "Keep going! You're making progress.";
+        }
+
+        function saveGoal() {
+            let newGoal = Number(document.getElementById("dailyGoal").value);
+
+            if (newGoal < 1 || newGoal > 100 || !Number.isInteger(newGoal)) {
+                alert("Please enter a whole number between 1 and 100.");
+                return;
+            }
+
+            goal = newGoal;
+
+            localStorage.setItem("brainPointDailyGoal", goal);
+
+            displayGoal();
+
+            alert("Your daily goal has been saved!");
+        }
+
+        displayGoal();
+    </script>
+
+</body>
+</html>

@@ -2,12 +2,69 @@
 <html>
 <head>
     <title>BrainPoint Student Support</title>
+    <style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f0f4f8;
+        text-align: center;
+        padding: 20px;
+        color: #333;
+    }
+
+    h1 {
+        color: darkgreen;
+    }
+
+    h2 {
+        color: #14532d;
+        margin-top: 30px;
+    }
+
+    input {
+        padding: 12px;
+        width: 80%;
+        max-width: 350px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+    }
+
+    button {
+        background-color: darkgreen;
+        color: white;
+        padding: 10px 18px;
+        border: none;
+        border-radius: 6px;
+        margin: 5px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #0b4220;
+    }
+
+    #questions p,
+    #problems p,
+    #feedback p,
+    #searchResults p {
+        background-color: white;
+        padding: 15px;
+        margin: 12px auto;
+        max-width: 500px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+      </style>
 </head>
 
 <body>
 
     <h1>📋 Student Support Dashboard</h1>
+    <input type="text" id="searchInput" placeholder="Search your submissions...">
 
+    <button onclick="searchSubmissions()">🔍 Search</button>
+    <button onclick="clearSearch()">Clear Search</button>
+    <div id="searchResults"></div>
+    <br><br>
     <h2>❓ My Questions</h2>
     <div id="questions"></div>
 
@@ -18,7 +75,11 @@
     <div id="feedback"></div>
 
     <br>
+    <a href="dashboard.html">
+    <button>🏠 Back to Dashboard</button>
+    </a>
 
+    <br><br>
     <a href="help.html">
         <button>Back to Help Centre</button>
     </a>
@@ -39,6 +100,32 @@ function getElementId(storageKey) {
     if (storageKey === "studentProblems") return "problems";
     if (storageKey === "studentFeedback") return "feedback";
 }  
+function searchSubmissions() {
+    let searchText = document.getElementById("searchInput").value.toLowerCase();
+
+    let allItems = [
+        ...JSON.parse(localStorage.getItem("studentQuestions") || "[]"),
+        ...JSON.parse(localStorage.getItem("studentProblems") || "[]"),
+        ...JSON.parse(localStorage.getItem("studentFeedback") || "[]")
+    ];
+
+    let results = allItems.filter(function(item) {
+        return item.toLowerCase().includes(searchText);
+    });
+
+    let output = "";
+
+    results.forEach(function(item) {
+        output += "<p>" + item + "</p>";
+    });
+
+    document.getElementById("searchResults").innerHTML =
+        output || "No matching submissions found.";
+  }
+  function clearSearch() {
+    document.getElementById("searchInput").value = "";
+    document.getElementById("searchResults").innerHTML = "";
+  } 
       function displayItems(storageKey, elementId) {
     let items = JSON.parse(localStorage.getItem(storageKey)) || [];
 
@@ -61,6 +148,11 @@ function getElementId(storageKey) {
 
     document.getElementById(elementId).innerHTML = output;
         }
+     displayItems("studentQuestions", "questions");
+
+    displayItems("studentProblems", "problems");
+
+    displayItems("studentFeedback", "feedback");
     </script>
 
 </body>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BrainPoint Admin Messages</title>
+    <style>
+    body {
+        font-family: Arial;
+        background-color: #f0f4f8;
+        padding: 20px;
+        text-align: center;
+    }
+
+    h1 {
+        color: darkgreen;
+    }
+
+    #messages div {
+        background-color: white;
+        padding: 15px;
+        margin: 15px auto;
+        max-width: 500px;
+        border-radius: 8px;
+        text-align: left;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    button {
+        background-color: darkgreen;
+        color: white;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 5px;
+    }
+    </style> 
+</head>
+
+<body>
+
+    <h1>📩 Admin Messages</h1>
+
+    <p>Messages received from BrainPoint students.</p>
+    <h2>Total Messages: <span id="messageCount">0</span></h2>
+    <button onclick="clearAllMessages()">
+    🗑️ Clear All Messages
+    </button>
+  <div id="messages"></div>
+
+    <br>
+
+    <a href="dashboard.html">
+        <button>Back to Dashboard</button>
+    </a>
+
+    <script>
+        let messages = JSON.parse(
+            localStorage.getItem("contactMessages")
+        ) || [];
+        document.getElementById("messageCount").innerHTML =
+    messages.length;
+        let output = "";
+
+        if (messages.length === 0) {
+            output = "<p>No messages received yet.</p>";
+        } else {
+            messages.forEach(function(item, index) {
+                output += `
+                    <div>
+                        <h3>Message ${index + 1}</h3>
+                        <p>Name: ${item.name}</p>
+                        <p>Email: ${item.email}</p>
+                        <p>Message: ${item.message}</p>
+                        <button onclick="deleteMessage(${index})">
+                        Delete Message
+                        </button>
+                        <hr>
+                    </div>
+                `;
+            });
+        }
+        function deleteMessage(index) {
+    messages.splice(index, 1);
+    function clearAllMessages() {
+    let confirmDelete = confirm(
+        "Are you sure you want to delete all messages?"
+    );
+
+    if (confirmDelete) {
+        localStorage.removeItem("contactMessages");
+        location.reload();
+    }
+    }
+    localStorage.setItem(
+        "contactMessages",
+        JSON.stringify(messages)
+    );
+
+    location.reload();
+        }
+        document.getElementById("messages").innerHTML = output;
+    </script>
+
+</body>
+</html>

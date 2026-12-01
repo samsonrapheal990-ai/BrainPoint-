@@ -50,19 +50,30 @@
     <br>
     <a href="register.html">Back to Registration</a>
     <script>
-        function verifyEmail() {
-            let code = document.getElementById("verificationCode").value.trim();
+    let studentEmail = localStorage.getItem("studentEmail") || "No email found";
 
-            if (code === "") {
-                document.getElementById("message").innerHTML =
-                    "Please enter your verification code.";
-            } else {
-                document.getElementById("message").innerHTML =
-                    "Email verification requires a secure verification service. This is a demo.";
-            }
-     let studentEmail = localStorage.getItem("studentEmail") || "No email found";
+                document.getElementById("emailAddress").innerHTML = studentEmail;
+    function verifyEmail() {
+    let correctCode = "123456";
 
-                document.getElementById("emailAddress").innerHTML = studentEmail;   }
+    let code = document.getElementById("verificationCode").value.trim();
+    let message = document.getElementById("message");
+
+    if (code === "") {
+        message.innerHTML = "Please enter your verification code.";
+    } else if (code === correctCode) {
+        message.innerHTML = "Demo verification successful!";
+        message.style.color = "green";
+    localStorage.setItem("emailVerified", "true");
+
+        setTimeout(function() {
+    window.location.href = "login.html";
+    }, 2000); 
+    } else {
+        message.innerHTML = "Incorrect code. Please try again.";
+        message.style.color = "red";
+    }
+    } 
     </script>
 
 </body>

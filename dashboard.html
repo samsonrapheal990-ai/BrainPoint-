@@ -43,6 +43,21 @@
 
 <a href="leaderboard.html">
     <button>🏆 View Leaderboard</button>
+</a>
+<br><br>
+<a href="certificate.html">
+    <button>🎓 My Certificates</button>
+</a>
+<br><br>
+
+<a href="achievements.html">
+    <button>🏆 My Achievements</button>
+</a>
+<br><br>
+
+<a href="streak.html">
+    <button>🔥 My Learning Streak</button>
+</a>
 <br><br>
 
 <a href="profile.html">
@@ -61,6 +76,16 @@
 <a href="help.html">
     <button>🆘 Student Help Centre</button>
 </a>
+<br><br>
+
+<a href="faq.html">
+    <button>❓ Frequently Asked Questions</button>
+</a>
+<br><br>
+
+<a href="contact.html">
+    <button>📞 Contact BrainPoint</button>
+</a>
   <div class="card">
     <h2>Welcome, <span id="studentName">Student</span>!</h2>
     <p>Welcome to your learning dashboard.</p>
@@ -76,15 +101,27 @@
 
 <div class="card">
     <h2>My Progress</h2>
+    <h3>🎯 Daily Learning Goal</h3>
+
+<p>Questions answered today:
+<span id="dailyCompleted">0</span>
+</p>
+
+<p>Daily target:
+<span id="dailyTarget">10</span>
+</p>
+
+<progress id="dailyProgress" value="0" max="10"></progress>
+    <button onclick="location.reload()">🔄 Refresh My Scores</button>      
   <p>Mathematics Score: <span id="overallScore">0</span></p>
     <p>English Score: <span id="englishScore">0</span></p>
     <p>Biology Score: <span id="biologyScore">0</span></p>
-    <p>Physics Score: <span id="physicsScore"></span></p>
+    <p>Physics Score: <span id="physicsScore">0</span></p>
     <p>🏆 Grand Total: <span id="grandTotal">0</span></p>
     <p>⭐ Performance Level: <span id="performanceLevel">Beginner</span></p>
     <h3>Learning Progress</h3>
 
-<progress id="progressBar" value="0" max="20"></progress>
+<progress id="progressBar" value="0" max="100"></progress>
 
 <p><span id="progressText">0%</span> Completed</p>
     <h3>🏆 My Achievements</h3>
@@ -115,7 +152,7 @@ let physicsScore = Number(localStorage.getItem("brainPointPhysicsScore")) || 0;
 document.getElementById("physicsScore").innerHTML = physicsScore;
 let grandTotal = mathScore + englishScore + biologyScore + physicsScore;
 document.getElementById("grandTotal").innerHTML = grandTotal;  
-let progress = Math.min((grandTotal / 20) * 100, 100);
+let progress = Math.min((grandTotal / 100) * 100, 100);
 
 document.getElementById("progressBar").value = grandTotal;
 
@@ -123,28 +160,28 @@ document.getElementById("progressText").innerHTML =
     Math.round(progress) + "%";
     let performanceLevel = "Beginner";
 
-if (grandTotal >= 16) {
+if (grandTotal >= 80) {
     performanceLevel = "Outstanding";
-} else if (grandTotal >= 10) {
+} else if (grandTotal >= 60) {
     performanceLevel = "Excellent";
-} else if (grandTotal >= 5) {
+} else if (grandTotal >= 40) {
     performanceLevel = "Improving";
 }
 
 document.getElementById("performanceLevel").innerHTML = performanceLevel;
-  if (grandTotal >= 1) {
+  if (grandTotal >= 10) {
     document.getElementById("firstBadge").innerHTML = "🥉 First Steps — Unlocked!";
 }
 
-if (grandTotal >= 5) {
+if (grandTotal >= 25) {
     document.getElementById("secondBadge").innerHTML = "🥈 Rising Star — Unlocked!";
 }
 
-if (grandTotal >= 10) {
+if (grandTotal >= 50) {
     document.getElementById("thirdBadge").innerHTML = "🥇 Smart Scholar — Unlocked!";
 }
 
-if (grandTotal >= 20) {
+if (grandTotal >= 80) {
     document.getElementById("fourthBadge").innerHTML = "🏆 BrainPoint Champion — Unlocked!";
 }
     if (studentName) {
@@ -165,6 +202,34 @@ if (
 
 document.getElementById("notificationCount").innerHTML =
     notificationCount;
+  let dailyGoal = Number(
+    localStorage.getItem("brainPointDailyGoal")
+) || 10;
+
+let dailyCompleted = Number(
+    localStorage.getItem("brainPointDailyCompleted")
+) || 0;
+
+let today = new Date().toLocaleDateString();
+
+let savedDate = localStorage.getItem("brainPointGoalDate");
+
+if (savedDate !== today) {
+    dailyCompleted = 0;
+    localStorage.setItem("brainPointDailyCompleted", 0);
+    localStorage.setItem("brainPointGoalDate", today);
+}
+
+document.getElementById("dailyCompleted").textContent =
+    dailyCompleted;
+
+document.getElementById("dailyTarget").textContent =
+    dailyGoal;
+
+let dailyProgress = document.getElementById("dailyProgress");
+
+dailyProgress.max = dailyGoal;
+dailyProgress.value = Math.min(dailyCompleted, dailyGoal);
   </script>
 </body>
 </html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact BrainPoint</title>
+    <style>
+    body {
+        font-family: Arial;
+        background-color: #f0f4f8;
+        text-align: center;
+        padding: 20px;
+    }
+
+    h1 {
+        color: darkgreen;
+    }
+
+    input, textarea {
+        width: 85%;
+        max-width: 350px;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+    }
+
+    textarea {
+        height: 120px;
+    }
+
+    button {
+        background-color: darkgreen;
+        color: white;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    </style>
+</head>
+
+<body>
+
+    <h1>📞 Contact BrainPoint</h1>
+
+    <p>We're happy to hear from you!</p>
+
+    <h2>Get in Touch</h2>
+
+    <form id="contactForm">
+
+        <input type="text" id="contactName"
+        placeholder="Your Full Name" required>
+
+        <br><br>
+
+        <input type="email" id="contactEmail"
+        placeholder="Your Email Address" required>
+
+        <br><br>
+
+        <textarea id="contactMessage"
+        placeholder="Write your message here..."
+        required></textarea>
+
+        <br><br>
+
+        <button type="submit">Send Message</button>
+
+    </form>
+
+    <p id="message"></p>
+
+    <br>
+
+    <a href="dashboard.html">
+        <button>🏠 Back to Dashboard</button>
+    </a>
+    <script>
+document.getElementById("contactForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    let name = document.getElementById("contactName").value.trim();
+    let email = document.getElementById("contactEmail").value.trim();
+    let message = document.getElementById("contactMessage").value.trim();
+
+    let messages = JSON.parse(localStorage.getItem("contactMessages")) || [];
+
+    messages.push({
+        name: name,
+        email: email,
+        message: message
+    });
+
+    localStorage.setItem("contactMessages", JSON.stringify(messages));
+
+    document.getElementById("message").innerHTML =
+        "Your message has been saved successfully!";
+
+    document.getElementById("contactForm").reset();
+});
+    </script>
+</body>
+</html>

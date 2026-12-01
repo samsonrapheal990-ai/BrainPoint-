@@ -51,6 +51,33 @@
 
     <h2>📊 Management Centre</h2>
     <div>
+    <h3>📝 Question Management</h3>
+    <p>Add, view and delete BrainPoint quiz questions.</p>
+
+    <a href="admin-questions.html">
+        <button>Manage Questions</button>
+    </a>
+    </div> 
+    <div>
+    <h3>📈 Student Performance</h3>
+
+    <p>Mathematics: <span id="adminMathScore">0</span></p>
+
+    <p>English: <span id="adminEnglishScore">0</span></p>
+
+    <p>Biology: <span id="adminBiologyScore">0</span></p>
+
+    <p>Physics: <span id="adminPhysicsScore">0</span></p>
+
+    <h3>
+        Total Score: <span id="adminTotalScore">0</span>
+    </h3>
+    <p>
+    Performance Level:
+    <strong id="adminPerformanceLevel">Beginner</strong>
+    </p>
+    </div>
+    <div>
     <h3>📩 Total Student Messages</h3>
     <h1 id="totalMessages">0</h1>
     </div>
@@ -66,7 +93,17 @@
       <div>
     <h3>👨‍🎓 Student Management</h3>
     <p>Manage BrainPoint student records.</p>
+    <input
+    type="text"
+    id="studentSearch"
+    placeholder="Search student by name or email"
+>
 
+<br><br>
+
+<button onclick="searchStudent()">🔎 Search Student</button>
+
+<p id="searchResult"></p>
     <button onclick="viewStudents()">View Students</button>
 
     <br><br>
@@ -77,23 +114,63 @@
 
     <button onclick="deleteStudent()">Delete Student</button>
       </div>
-    <script>
-    if (sessionStorage.getItem("adminLoggedIn") !== "true") {
+      
+<script>
+
+if (sessionStorage.getItem("adminLoggedIn") !== "true") {
     window.location.href = "admin-login.html";
-    }
-      let messages = JSON.parse(
-        localStorage.getItem("contactMessages")
-    ) || [];
+}
 
-    document.getElementById("totalMessages").innerHTML =
-        messages.length;
-   let studentName = localStorage.getItem("studentFullName");
-  
-    let studentCount = studentName ? 1 : 0;
+let messages = JSON.parse(
+    localStorage.getItem("contactMessages")
+) || [];
 
-    document.getElementById("studentCount").innerHTML =
-        studentCount;
-      function viewStudents() {
+document.getElementById("totalMessages").innerHTML =
+    messages.length;
+
+let studentName = localStorage.getItem("studentFullName");
+
+let studentCount = studentName ? 1 : 0;
+// STUDENT PERFORMANCE
+
+let mathScore = Number(localStorage.getItem("brainPointTotalScore")) || 0;
+
+let englishScore = Number(localStorage.getItem("brainPointEnglishScore")) || 0;
+
+let biologyScore = Number(localStorage.getItem("brainPointBiologyScore")) || 0;
+
+let physicsScore = Number(localStorage.getItem("brainPointPhysicsScore")) || 0;
+
+let totalScore = mathScore + englishScore + biologyScore + physicsScore;
+console.log("Total Student Score:", totalScore);
+document.getElementById("adminMathScore").innerHTML = mathScore;
+
+document.getElementById("adminEnglishScore").innerHTML = englishScore;
+
+document.getElementById("adminBiologyScore").innerHTML = biologyScore;
+
+document.getElementById("adminPhysicsScore").innerHTML = physicsScore;
+
+document.getElementById("adminTotalScore").innerHTML = totalScore;
+let performanceLevel = "Beginner";
+
+if (totalScore >= 16) {
+    performanceLevel = "Outstanding";
+} else if (totalScore >= 10) {
+    performanceLevel = "Excellent";
+} else if (totalScore >= 5) {
+    performanceLevel = "Improving";
+}
+
+document.getElementById("adminPerformanceLevel").innerHTML =
+    performanceLevel;
+  document.getElementById("studentCount").innerHTML =
+    studentCount;
+
+
+// VIEW STUDENTS
+function viewStudents() {
+
     let name = localStorage.getItem("studentFullName") || "No student registered";
     let email = localStorage.getItem("studentEmail") || "No email available";
 
@@ -102,8 +179,32 @@
         "Name: " + name + "\n" +
         "Email: " + email
     );
+}
+function searchStudent() {
+
+    let searchText = document.getElementById("studentSearch").value.trim().toLowerCase();
+
+    let name = localStorage.getItem("studentFullName") || "";
+    let email = localStorage.getItem("studentEmail") || "";
+
+    let result = document.getElementById("searchResult");
+
+    if (searchText === "") {
+        result.innerHTML = "Please enter a name or email to search.";
+    } else if (
+        name.toLowerCase().includes(searchText) ||
+        email.toLowerCase().includes(searchText)
+    ) {
+        result.innerHTML =
+            "Student found!<br>" +
+            "Name: " + name + "<br>" +
+            "Email: " + email;
+    } else {
+        result.innerHTML = "No matching student found.";
     }
-    function editStudent() {
+}
+// EDIT STUDENT
+function editStudent() {
 
     let currentName = localStorage.getItem("studentFullName") || "";
 
@@ -118,17 +219,48 @@
     localStorage.setItem("studentName", newName.trim());
 
     alert("Student name updated successfully!");
-    }  
-      function adminLogout() {
+}
+
+
+// DELETE STUDENT
+function deleteStudent() {
+
+    let confirmDelete = confirm(
+        "Are you sure you want to delete this student?"
+    );
+
+    if (confirmDelete) {
+
+        localStorage.removeItem("studentFullName");
+        localStorage.removeItem("studentName");
+        localStorage.removeItem("studentEmail");
+        localStorage.removeItem("emailVerified");
+
+        localStorage.removeItem("brainPointTotalScore");
+        localStorage.removeItem("brainPointEnglishScore");
+        localStorage.removeItem("brainPointBiologyScore");
+        localStorage.removeItem("brainPointPhysicsScore");
+
+        alert("Student record deleted successfully!");
+
+        location.reload();
+    }
+}
+
+
+// ADMIN LOGOUT
+function adminLogout() {
+
     let confirmLogout = confirm(
         "Are you sure you want to log out?"
     );
 
     if (confirmLogout) {
-    sessionStorage.removeItem("adminLoggedIn");   
-      window.location.href = "index.html";
+        sessionStorage.removeItem("adminLoggedIn");
+        window.location.href = "index.html";
     }
-      }
-    </script>
+}
+
+</script>
 </body>
 </html>
