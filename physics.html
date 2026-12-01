@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BrainPoint - Physics</title>
+</head>
+
+<body>
+
+    <h1>Welcome to Physics</h1>
+
+    <p>Explore the amazing world of science!</p>
+
+    <h2>Physics Topics</h2>
+
+    <ul>
+        <li>Motion</li>
+        <li>Force and Energy</li>
+        <li>Electricity</li>
+        <li>Light and Sound</li>
+    </ul>
+
+    <h2>Practice Question</h2>
+
+<p>What is the SI unit of force?</p>
+
+<button onclick="checkAnswer('A')">A. Joule</button>
+
+<button onclick="checkAnswer('B')">B. Newton</button>
+
+<button onclick="checkAnswer('C')">C. Watt</button>
+
+<p id="result"></p>
+
+<script>
+function checkAnswer(answer) {
+
+    if (answer === 'B') {
+        document.getElementById("result").innerHTML =
+        "Correct! Well done!";
+    } else {
+        document.getElementById("result").innerHTML =
+        "Incorrect. Try again!";
+    }
+
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<>
+<head>
+    <title>BrainPoint - English</title>
+</head>
+    <style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f0fff0;
+        margin: 0;
+        padding: 20px;
+    }
+
+    h1 {
+        color: green;
+        text-align: center;
+    }
+
+    h2 {
+        color: darkgreen;
+    }
+
+    p {
+        font-size: 17px;
+    }
+
+    button {
+        background-color: green;
+        color: white;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 8px;
+        margin: 5px;
+        font-size: 16px;
+    }
+
+    button:hover {
+        background-color: darkgreen;
+    }
+    </style>
+<body>
+
+    <h1>BrainPoint English</h1>
+
+    <p>Welcome to your English classroom!</p>
+
+    <h2>Topics</h2>
+
+    <ul>
+        <li>Grammar</li>
+        <li>Comprehension</li>
+        <li>Essay Writing</li>
+        <li>Parts of Speech</li>
+    </ul>
+
+    <h2>Practice Question</h2>
+
+    <p>Which word is a noun?</p>
+
+    <button onclick="checkAnswer('A')">A. Quickly</button>
+
+    <button onclick="checkAnswer('B')">B. Beautiful</button>
+
+    <button onclick="checkAnswer('C')">C. Teacher</button>
+
+    <p id="result"></p>
+
+    <script>
+// @ts-nocheck
+
+function checkAnswer(answer) {
+
+    if (answer === 'C') {
+        document.getElementById("result").innerHTML =
+        "Correct! Well done!";
+
+        let englishScore = Number(localStorage.getItem("brainPointEnglishScore")) || 0;
+
+        englishScore = englishScore + 1;
+
+        localStorage.setItem("brainPointEnglishScore", englishScore);
+
+    } else {
+        document.getElementById("result").innerHTML =
+        "Incorrect. Try again!";
+    }
+
+}
+    </script>
+  
+</body>
+</html>

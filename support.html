@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BrainPoint Student Support</title>
+</head>
+
+<body>
+
+    <h1>📋 Student Support Dashboard</h1>
+
+    <h2>❓ My Questions</h2>
+    <div id="questions"></div>
+
+    <h2>🐛 My Problem Reports</h2>
+    <div id="problems"></div>
+
+    <h2>💬 My Feedback</h2>
+    <div id="feedback"></div>
+
+    <br>
+
+    <a href="help.html">
+        <button>Back to Help Centre</button>
+    </a>
+
+    <script>
+      function deleteItem(storageKey, index) {
+    let items = JSON.parse(localStorage.getItem(storageKey)) || [];
+
+    items.splice(index, 1);
+
+    localStorage.setItem(storageKey, JSON.stringify(items));
+
+    displayItems(storageKey, getElementId(storageKey));
+}
+
+function getElementId(storageKey) {
+    if (storageKey === "studentQuestions") return "questions";
+    if (storageKey === "studentProblems") return "problems";
+    if (storageKey === "studentFeedback") return "feedback";
+}  
+      function displayItems(storageKey, elementId) {
+    let items = JSON.parse(localStorage.getItem(storageKey)) || [];
+
+    let output = "";
+
+    if (items.length === 0) {
+        output = "<p>Nothing submitted yet.</p>";
+    } else {
+        items.forEach(function(item, index) {
+            output += `
+                <p>
+                    ${index + 1}. ${item}
+                    <button onclick="deleteItem('${storageKey}', ${index})">
+                        Delete
+                    </button>
+                </p>
+            `;
+        });
+    }
+
+    document.getElementById(elementId).innerHTML = output;
+        }
+    </script>
+
+</body>
+</html>

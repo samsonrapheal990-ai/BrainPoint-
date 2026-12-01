@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My BrainPoint Profile</title>
+    
+</head>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #f0f4f8;
+            padding: 20px;
+        }
+
+        h1 {
+            color: darkgreen;
+        }
+
+        table {
+            margin: auto;
+            width: 90%;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        th, td {
+            padding: 15px;
+        }
+
+        th {
+            background-color: darkgreen;
+            color: white;
+        }
+
+        button {
+            background-color: darkgreen;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+        }
+    </style>
+<body>
+  
+    <h1>👤 My Student Profile</h1>
+
+    <p>Welcome to your personal Profile!</p>
+    <h2>Student Name: <span id="studentName">Student</span></h2>
+    <p>Email Address: <span id="studentEmail">Not provided</span></p>
+    <input type="text" id="newName" placeholder="Enter new name">
+
+    <button onclick="changeName()">✏️ Update Name</button>
+    <h3>🏆 Total Score: <span id="totalScore">0</span></h3>
+    <h3>🔐 Change Password</h3>
+    <input type="password" id="currentPassword" placeholder="Current Password">
+
+    <br><br>
+
+    <input type="password" id="newPassword" placeholder="New Password">
+
+    <br><br>
+
+    <input type="password" id="confirmPassword" placeholder="Confirm New Password">
+
+    <br><br>
+
+    <button onclick="changePassword()">Update Password</button>
+
+    <p id="passwordMessage"></p>
+    <h3>📚 My Subject Scores</h3>
+
+    <p>Mathematics: <span id="mathScore">0</span></p>
+
+    <p>English: <span id="englishScore">0</span></p>
+
+    <p>Biology: <span id="biologyScore">0</span></p>
+
+    <p>Physics: <span id="physicsScore">0</span></p>
+    <script>
+
+    let studentName = localStorage.getItem("studentFullName") || "Student";
+
+    document.getElementById("studentName").innerHTML = studentName;
+    function changeName() {
+
+    let newName = document.getElementById("newName").value.trim();
+
+    if (newName !== "") {
+
+        localStorage.setItem("studentFullName", newName);
+        localStorage.setItem("studentName", newName);
+
+        document.getElementById("studentName").innerHTML = newName;
+    let studentEmail = localStorage.getItem("studentEmail") || "Not provided";
+    alert(localStorage.getItem("studentEmail"));
+    document.getElementById("studentEmail").innerHTML = studentEmail;
+        alert("Your name has been updated!");
+
+    } else {
+        alert("Please enter your name.");
+    }
+
+    }
+    let mathScore = Number(localStorage.getItem("brainPointTotalScore")) || 0;
+    let englishScore = Number(localStorage.getItem("brainPointEnglishScore")) || 0;
+    let biologyScore = Number(localStorage.getItem("brainPointBiologyScore")) || 0;
+    let physicsScore = Number(localStorage.getItem("brainPointPhysicsScore")) || 0;
+
+    let grandTotal = mathScore + englishScore + biologyScore + physicsScore;
+
+    document.getElementById("totalScore").innerHTML = grandTotal;
+    document.getElementById("mathScore").innerHTML = mathScore;
+    document.getElementById("englishScore").innerHTML = englishScore;
+    document.getElementById("biologyScore").innerHTML = biologyScore;
+    document.getElementById("physicsScore").innerHTML = physicsScore;
+    function changePassword() {
+    let currentPassword = document.getElementById("currentPassword").value;
+    let newPassword = document.getElementById("newPassword").value;
+    let confirmPassword = document.getElementById("confirmPassword").value;
+
+    let message = document.getElementById("passwordMessage");
+
+    if (currentPassword === "" || newPassword === "" || confirmPassword === "") {
+        message.innerHTML = "Please fill in all fields.";
+    } else if (newPassword !== confirmPassword) {
+        message.innerHTML = "New passwords do not match.";
+    } else {
+        message.innerHTML = "Password form validated! Real password changes require secure account authentication.";
+    }
+    } 
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BrainPoint Admin Questions</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            color: darkgreen;
+        }
+
+        button {
+            background-color: darkgreen;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        input, select {
+            padding: 12px;
+            width: 80%;
+            max-width: 350px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .question-box {
+            background-color: white;
+            padding: 20px;
+            margin: 15px auto;
+            max-width: 450px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>📝 BrainPoint Question Management</h1>
+
+    <h2>Add New Question</h2>
+
+    <div class="question-box">
+
+        <select id="subject">
+            <option value="">Choose Subject</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="English">English</option>
+            <option value="Biology">Biology</option>
+            <option value="Physics">Physics</option>
+        </select>
+
+        <br><br>
+
+        <input
+            type="text"
+            id="question"
+            placeholder="Enter question"
+        >
+
+        <br><br>
+
+        <input
+            type="text"
+            id="optionA"
+            placeholder="Option A"
+        >
+
+        <br><br>
+
+        <input
+            type="text"
+            id="optionB"
+            placeholder="Option B"
+        >
+
+        <br><br>
+
+        <input
+            type="text"
+            id="optionC"
+            placeholder="Option C"
+        >
+
+        <br><br>
+
+        <input
+            type="text"
+            id="optionD"
+            placeholder="Option D"
+        >
+
+        <br><br>
+
+        <select id="correctAnswer">
+            <option value="">Choose Correct Answer</option>
+            <option value="A">Option A</option>
+            <option value="B">Option B</option>
+            <option value="C">Option C</option>
+            <option value="D">Option D</option>
+        </select>
+
+        <br><br>
+
+        <button onclick="addQuestion()">Add Question</button>
+
+        <p id="message"></p>
+
+    </div>
+
+    <h2>Saved Questions</h2>
+
+    <div id="questionList"></div>
+
+    <script>
+    // We will add the JavaScript functions next.
+    </script>
+
+</body>
+</html>

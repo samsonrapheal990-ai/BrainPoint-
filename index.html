@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BrainPoint</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: green;
+            padding: 15px;
+        }
+
+        nav h2 {
+            color: white;
+        }
+
+        .menu {
+            display: flex;
+            gap: 15px;
+        }
+
+        .menu a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .welcome {
+            background-color: lightyellow;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .welcome button {
+            background-color: green;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .courses {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            padding: 20px;
+        }
+
+        .course {
+            background-color: lightblue;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        /* Mobile-friendly design */
+        @media (max-width: 600px) {
+            nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .menu {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .welcome {
+                padding: 30px 15px;
+            }
+
+            .welcome h1 {
+                font-size: 25px;
+            }
+
+            .courses {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h2>BrainPoint</h2>
+
+        <div class="menu">
+            <a href="#">Home</a>
+            <a href="#">Courses</a>
+            <a href="#">About</a>
+        </div>
+    </nav>
+
+    <section class="welcome">
+        <h1>Welcome to BrainPoint</h1>
+        <p>Your journey to better learning starts here.</p>
+        <button>Explore Courses</button>
+    </section>
+
+    <section class="courses">
+        <div class="course">
+        <img src="math.jpg" alt="Mathematics">
+        <h3>Mathematics</h3>
+        </div>
+        <div class="course">English</div>
+        <div class="course">Biology</div>
+        <div class="course">Physics</div>
+    </section>
+
+</body>
+</html>

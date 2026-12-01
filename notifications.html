@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BrainPoint Notifications</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f0f4f8;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            color: darkgreen;
+        }
+
+        .notification {
+            background-color: white;
+            padding: 15px;
+            margin: 12px auto;
+            max-width: 500px;
+            border-radius: 8px;
+            text-align: left;
+        }
+
+        button {
+            background-color: darkgreen;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            margin: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🔔 BrainPoint Notifications</h1>
+
+    <p>Stay updated with your learning journey!</p>
+
+    <div id="notificationList">
+
+        <div class="notification">
+            <h3>🎉 Welcome to BrainPoint!</h3>
+            <p>We're happy to have you here. Enjoy learning!</p>
+        </div>
+
+        <div class="notification">
+            <h3>📚 Learning Update</h3>
+            <p>Keep practising your subjects every day.</p>
+        </div>
+
+        <div class="notification">
+            <h3>🏆 Achievement Reminder</h3>
+            <p>Complete more quizzes to earn achievements.</p>
+        </div>
+
+        <div class="notification">
+            <h3>📢 BrainPoint Announcement</h3>
+            <p>Keep checking for new learning materials.</p>
+        </div>
+
+    </div>
+
+    <br>
+    <button onclick="markAllAsRead()">Mark All as Read</button>
+    <br><br>
+    <button onclick="clearNotifications()">Clear Notifications</button>
+
+    <br><br>
+
+    <a href="dashboard.html">
+        <button>Back to Dashboard</button>
+    </a>
+
+    <script>
+     if (localStorage.getItem("notificationsRead") === "true") {
+    let notifications = document.querySelectorAll(".notification");
+
+    notifications.forEach(function(notification) {
+        notification.style.backgroundColor = "#e8f5e9";
+    });
+     }
+      function markAllAsRead() {
+    let notifications = document.querySelectorAll(".notification");
+
+    notifications.forEach(function(notification) {
+        notification.style.backgroundColor = "#e8f5e9";
+    });
+
+    localStorage.setItem("notificationsRead", "true");
+
+    alert("All notifications marked as read!");
+      } 
+      function clearNotifications() {
+    localStorage.setItem("notificationsCleared", "true");
+
+    document.getElementById("notificationList").innerHTML =
+        "<p>No notifications available.</p>";
+        }
+    if (localStorage.getItem("notificationsCleared") === "true") {
+    document.getElementById("notificationList").innerHTML =
+        "<p>No notifications available.</p>";
+    }
+    </script>
+
+</body>
+</html>

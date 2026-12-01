@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BrainPoint - Biology</title>
+</head>
+
+<body>
+
+    <h1>BrainPoint Biology</h1>
+
+    <p>Welcome to your Biology classroom!</p>
+
+    <h2>Topics</h2>
+
+    <ul>
+        <li>Living Things</li>
+        <li>Cell Structure</li>
+        <li>Photosynthesis</li>
+        <li>Human Biology</li>
+    </ul>
+
+    <h2>Practice Question</h2>
+
+<p>Which organ pumps blood around the body?</p>
+
+<button onclick="checkAnswer('A')">A. Brain</button>
+
+<button onclick="checkAnswer('B')">B. Heart</button>
+
+<button onclick="checkAnswer('C')">C. Lungs</button>
+
+<p id="result"></p>
+
+<script>
+function checkAnswer(answer) {
+
+    if (answer === 'B') {
+        document.getElementById("result").innerHTML =
+        "Correct! Well done!";
+    } else {
+        document.getElementById("result").innerHTML =
+        "Incorrect. Try again!";
+    }
+
+}
+</script>
+
+</body>
+</html>

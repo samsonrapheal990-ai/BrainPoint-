@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BrainPoint - Mathematics</title>
+</head>
+    <style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f0fff0;
+        margin: 0;
+        padding: 20px;
+    }
+
+    h1 {
+        color: green;
+        text-align: center;
+    }
+
+    h2 {
+        color: darkgreen;
+    }
+
+    p {
+        font-size: 17px;
+    }
+
+    button {
+        background-color: green;
+        color: white;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 8px;
+        margin: 5px;
+        font-size: 16px;
+    }
+
+    button:hover {
+        background-color: darkgreen;
+    }
+    </style>
+<body>
+
+    <h1>BrainPoint Mathematics</h1>
+    <h3>Your Total Score: <span id="totalScore">0</span></h3>
+    <p>Welcome to your Mathematics classroom!</p>
+
+    <h2>Topics</h2>
+
+    <ul>
+        <li>Algebra</li>
+        <li>Geometry</li>
+        <li>Fractions</li>
+        <li>Statistics</li>
+    </ul>
+    <h2>Lesson 1: Algebra</h2>
+
+<p>
+Algebra is a branch of Mathematics that uses letters
+and symbols to represent numbers.
+</p>
+
+<h3>Example</h3>
+
+<p>
+If x + 3 = 8, find x.
+</p>
+
+<p>
+Solution:
+</p>
+
+<p>
+x = 8 - 3
+</p>
+
+<p>
+Therefore, x = 5.
+</p>
+    <h2>Practice Question</h2>
+
+<p>What is 5 × 6?</p>
+
+<button onclick="checkAnswer('A')">A. 20</button>
+
+<button onclick="checkAnswer('B')">B. 30</button>
+
+<button onclick="checkAnswer('C')">C. 35</button>
+
+<p id="result"></p>
+    <h3>Practice Exercise</h3>
+
+<p>If x + 5 = 12, what is the value of x?</p>
+
+<button onclick="checkLessonAnswer('A')">A. 5</button>
+<button onclick="checkLessonAnswer('B')">B. 7</button>
+<button onclick="checkLessonAnswer('C')">C. 12</button>
+
+<p id="lessonResult"></p>
+
+<script>
+function checkLessonAnswer(answer) {
+    if (answer === 'B') {
+        document.getElementById("lessonResult").innerHTML =
+            "Correct! Well done!";
+    } else {
+        document.getElementById("lessonResult").innerHTML =
+            "Incorrect. Try again!";
+    }
+}
+</script>
+<script>
+function checkAnswer(answer) {
+
+    if (answer === 'B') {
+        document.getElementById("result").innerHTML =
+        "Correct! Well done!";
+        addPoint();
+    } else {
+        document.getElementById("result").innerHTML =
+        "Incorrect. Try again!";
+    }
+
+}
+</script>
+
+    <h2>Lesson 2: Fractions</h2>
+
+<p>
+A fraction represents a part of a whole.
+</p>
+
+<h3>Parts of a Fraction</h3>
+
+<p>
+The numerator is the top number.
+</p>
+
+<p>
+The denominator is the bottom number.
+</p>
+
+<h3>Example</h3>
+
+<p>
+Add 1/4 + 2/4.
+</p>
+
+<p>
+Solution:
+</p>
+
+<p>
+1/4 + 2/4 = 3/4
+</p>
+
+<p>
+When the denominators are the same, add the numerators and keep the denominator.
+</p>
+    <h3>Fractions Practice</h3>
+
+<p>What is 1/5 + 2/5?</p>
+
+<button onclick="checkFractionAnswer('A')">A. 2/5</button>
+<button onclick="checkFractionAnswer('B')">B. 3/5</button>
+<button onclick="checkFractionAnswer('C')">C. 3/10</button>
+
+<p id="fractionResult"></p>
+
+<script>
+function checkFractionAnswer(answer) {
+    if (answer === 'B') {
+        document.getElementById("fractionResult").innerHTML =
+            "Correct! Well done!";
+             addPoint();
+    } else {
+        document.getElementById("fractionResult").innerHTML =
+            "Incorrect. Try again!";
+    }
+}
+</script>
+
+    <h2>Lesson 3: Geometry</h2>
+
+<p>
+Geometry is the branch of Mathematics that studies shapes, sizes, angles and positions.
+</p>
+
+<h3>Types of Shapes</h3>
+
+<p>1. Square – has four equal sides.</p>
+<p>2. Rectangle – has four sides, with opposite sides equal.</p>
+<p>3. Triangle – has three sides.</p>
+<p>4. Circle – has no straight sides.</p>
+
+<h3>Perimeter</h3>
+
+<p>
+Perimeter is the total distance around a shape.
+</p>
+
+<h3>Example</h3>
+
+<p>
+A square has a side of 5 cm.
+</p>
+
+<p>
+Perimeter = 4 × 5 = 20 cm.
+</p>
+    <h3>Geometry Practice</h3>
+
+<p>A square has four equal sides. If each side is 6 cm, what is its perimeter?</p>
+
+<button onclick="checkGeometryAnswer('A')">A. 12 cm</button>
+<button onclick="checkGeometryAnswer('B')">B. 24 cm</button>
+<button onclick="checkGeometryAnswer('C')">C. 36 cm</button>
+
+<p id="geometryResult"></p>
+
+<script>
+function checkGeometryAnswer(answer) {
+    if (answer === 'B') {
+        document.getElementById("geometryResult").innerHTML =
+            "Correct! Well done!";
+            addPoint();
+    } else {
+        document.getElementById("geometryResult").innerHTML =
+            "Incorrect. Try again!";
+    }
+}
+</script>
+
+    <h2>Lesson 4: Statistics</h2>
+
+<p>
+Statistics is the branch of Mathematics that deals with collecting, organising and interpreting data.
+</p>
+
+<h3>Mean (Average)</h3>
+
+<p>
+The mean is found by adding all the numbers and dividing by how many numbers there are.
+</p>
+
+<h3>Example</h3>
+
+<p>
+Find the mean of 2, 4, 6 and 8.
+</p>
+
+<p>
+Mean = (2 + 4 + 6 + 8) ÷ 4
+</p>
+
+<p>
+Mean = 20 ÷ 4 = 5.
+</p>
+
+<h3>Median</h3>
+
+<p>
+The median is the middle number when numbers are arranged in order.
+</p>
+
+<h3>Mode</h3>
+
+<p>
+The mode is the number that appears most often.
+</p>
+    <h3>Statistics Practice</h3>
+
+<p>What is the mean of 4, 6 and 8?</p>
+
+<button onclick="checkStatisticsAnswer('A')">A. 5</button>
+<button onclick="checkStatisticsAnswer('B')">B. 6</button>
+<button onclick="checkStatisticsAnswer('C')">C. 8</button>
+
+<p id="statisticsResult"></p>
+
+<script>
+function checkStatisticsAnswer(answer) {
+    if (answer === 'B') {
+        document.getElementById("statisticsResult").innerHTML =
+            "Correct! Well done!";
+           addPoint(); 
+    } else {
+        document.getElementById("statisticsResult").innerHTML =
+            "Incorrect. Try again!";
+    }
+}
+</script>
+<script>
+let totalScore = Number(localStorage.getItem("brainPointTotalScore")) || 0;
+
+document.getElementById("totalScore").innerHTML = totalScore;
+
+function addPoint() {
+    totalScore = totalScore + 1;
+
+    localStorage.setItem("brainPointTotalScore", totalScore);
+
+    document.getElementById("totalScore").innerHTML = totalScore;
+}
+</script>
+<h2>🏆 BrainPoint Leaderboard</h2>
+<h3>Enter Your Name</h3>
+
+<input
+    type="text"
+    id="studentName"
+    placeholder="Enter your name"
+>
+
+<button onclick="saveScore()">
+    Submit Score
+</button>
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Position</th>
+        <th>Student</th>
+        <th>Score</th>
+    </tr>
+
+    <tr>
+        <td>1</td>
+        <td></td>
+        <td>100</td>
+    </tr>
+
+    <tr>
+        <td>2</td>
+        <td></td>
+        <td>85</td>
+    </tr>
+
+    <tr>
+        <td>3</td>
+        <td></td>
+        <td>70</td>
+    </tr>
+</table>
+<script>
+      let savedScores = JSON.parse(
+    localStorage.getItem("brainPointScores") || "[]"
+);
+
+function displayScores() {
+    let table = document.querySelector("table");
+
+    while (table.rows.length > 1) {
+        table.deleteRow(1);
+    }
+
+    savedScores.sort(function(a, b) {
+        return b.points - a.points;
+    });
+
+    savedScores.forEach(function(score, index) {
+        let row = table.insertRow(-1);
+
+        row.insertCell(0).textContent = index + 1;
+        row.insertCell(1).textContent = score.name;
+        row.insertCell(2).textContent = score.points;
+    });
+}
+
+function saveScore() {
+    let name = document.getElementById("studentName").value;
+
+    if (name.trim() === "") {
+        alert("Please enter your name!");
+        return;
+    }
+
+    let newScore = {
+        name: name.trim(),
+        points: totalScore
+    };
+
+    savedScores.push(newScore);
+
+    localStorage.setItem(
+        "brainPointScores",
+        JSON.stringify(savedScores)
+    );
+
+    displayScores();
+
+    alert("Your score has been saved!");
+}
+
+displayScores();
+</script>
+</body>
+</html>

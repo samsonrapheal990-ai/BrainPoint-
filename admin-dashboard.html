@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BrainPoint Admin Dashboard</title>
+    <style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f0f4f8;
+        text-align: center;
+        padding: 20px;
+        color: #333;
+    }
+
+    h1 {
+        color: darkgreen;
+    }
+
+    h2 {
+        color: #14532d;
+    }
+
+    div {
+        background-color: white;
+        padding: 20px;
+        margin: 15px auto;
+        max-width: 400px;
+        border-radius: 10px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    button {
+        background-color: darkgreen;
+        color: white;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #0b4220;
+    }
+    </style>
+</head>
+
+<body>
+
+    <h1>🛠️ BrainPoint Admin Dashboard</h1>
+    <button onclick="adminLogout()">🚪 Admin Logout</button>
+    <p>Welcome to the BrainPoint Administration Centre.</p>
+
+    <h2>📊 Management Centre</h2>
+    <div>
+    <h3>📩 Total Student Messages</h3>
+    <h1 id="totalMessages">0</h1>
+    </div>
+    <div>
+        <h3>📩 Student Messages</h3>
+        <p>View and manage messages from students.</p>
+        <a href="admin-messages.html">
+            <button>View Messages</button>
+        </a>
+    </div>
+
+    <br>
+      <div>
+    <h3>👨‍🎓 Student Management</h3>
+    <p>Manage BrainPoint student records.</p>
+
+    <button onclick="viewStudents()">View Students</button>
+
+    <br><br>
+
+    <button onclick="editStudent()">Edit Student</button>
+
+    <br><br>
+
+    <button onclick="deleteStudent()">Delete Student</button>
+      </div>
+    <script>
+    if (sessionStorage.getItem("adminLoggedIn") !== "true") {
+    window.location.href = "admin-login.html";
+    }
+      let messages = JSON.parse(
+        localStorage.getItem("contactMessages")
+    ) || [];
+
+    document.getElementById("totalMessages").innerHTML =
+        messages.length;
+   let studentName = localStorage.getItem("studentFullName");
+  
+    let studentCount = studentName ? 1 : 0;
+
+    document.getElementById("studentCount").innerHTML =
+        studentCount;
+      function viewStudents() {
+    let name = localStorage.getItem("studentFullName") || "No student registered";
+    let email = localStorage.getItem("studentEmail") || "No email available";
+
+    alert(
+        "Student Information\n\n" +
+        "Name: " + name + "\n" +
+        "Email: " + email
+    );
+    }
+    function editStudent() {
+
+    let currentName = localStorage.getItem("studentFullName") || "";
+
+    let newName = prompt("Enter the student's new name:", currentName);
+
+    if (newName === null || newName.trim() === "") {
+        alert("Name update cancelled.");
+        return;
+    }
+
+    localStorage.setItem("studentFullName", newName.trim());
+    localStorage.setItem("studentName", newName.trim());
+
+    alert("Student name updated successfully!");
+    }  
+      function adminLogout() {
+    let confirmLogout = confirm(
+        "Are you sure you want to log out?"
+    );
+
+    if (confirmLogout) {
+    sessionStorage.removeItem("adminLoggedIn");   
+      window.location.href = "index.html";
+    }
+      }
+    </script>
+</body>
+</html>

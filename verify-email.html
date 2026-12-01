@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Verify Email - BrainPoint</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #f0f4f8;
+            padding: 30px;
+        }
+
+        h1 {
+            color: darkgreen;
+        }
+
+        input {
+            padding: 12px;
+            width: 80%;
+            max-width: 300px;
+        }
+
+        button {
+            background-color: darkgreen;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🧠 BrainPoint</h1>
+    <h2>📧 Verify Your Email</h2>
+
+    <p>Enter the verification code sent to your email.</p>
+    <p>Registered Email: <span id="emailAddress">Loading...</span></p>
+    <input type="text" id="verificationCode"
+    placeholder="Enter verification code">
+
+    <br><br>
+
+    <button onclick="verifyEmail()">Verify Email</button>
+
+    <p id="message"></p>
+    <br>
+    <a href="register.html">Back to Registration</a>
+    <script>
+        function verifyEmail() {
+            let code = document.getElementById("verificationCode").value.trim();
+
+            if (code === "") {
+                document.getElementById("message").innerHTML =
+                    "Please enter your verification code.";
+            } else {
+                document.getElementById("message").innerHTML =
+                    "Email verification requires a secure verification service. This is a demo.";
+            }
+     let studentEmail = localStorage.getItem("studentEmail") || "No email found";
+
+                document.getElementById("emailAddress").innerHTML = studentEmail;   }
+    </script>
+
+</body>
+</html>

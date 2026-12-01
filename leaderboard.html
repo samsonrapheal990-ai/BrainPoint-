@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BrainPoint Leaderboard</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #f0f4f8;
+            padding: 20px;
+        }
+
+        h1 {
+            color: darkgreen;
+        }
+
+        table {
+            margin: auto;
+            width: 90%;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        th, td {
+            padding: 15px;
+        }
+
+        th {
+            background-color: darkgreen;
+            color: white;
+        }
+
+        button {
+            background-color: darkgreen;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🏆 BrainPoint Leaderboard</h1>
+
+    <button onclick="location.reload()">
+        🔄 Refresh Leaderboard
+    </button>
+
+    <br><br>
+
+    <p>See how students are performing!</p>
+
+    <p>Total Students: <span id="studentCount">0</span></p>
+
+    <table border="1" id="leaderboardTable">
+
+        <tr>
+            <th>Position</th>
+            <th>Student</th>
+            <th>Score</th>
+        </tr>
+
+        <tr>
+            <td>🥇 1st</td>
+            <td>Alex</td>
+            <td>95</td>
+        </tr>
+
+        <tr>
+            <td>🥈 2nd</td>
+            <td>Sarah</td>
+            <td>88</td>
+        </tr>
+
+        <tr>
+            <td>🥉 3rd</td>
+            <td>David</td>
+            <td>80</td>
+        </tr>
+
+    </table>
+
+    <br><br>
+
+    <a href="dashboard.html">
+        <button>Back to Dashboard</button>
+    </a>
+
+    <script>
+
+        let studentName = localStorage.getItem("studentName") || "Student";
+
+        let mathScore = Number(localStorage.getItem("brainPointTotalScore")) || 0;
+        let englishScore = Number(localStorage.getItem("brainPointEnglishScore")) || 0;
+        let biologyScore = Number(localStorage.getItem("brainPointBiologyScore")) || 0;
+        let physicsScore = Number(localStorage.getItem("brainPointPhysicsScore")) || 0;
+
+        let grandTotal = mathScore + englishScore + biologyScore + physicsScore;
+
+        let table = document.getElementById("leaderboardTable");
+
+        let newRow = table.insertRow();
+
+        newRow.innerHTML = `
+            <td>⭐</td>
+            <td></td>
+            <td>${grandTotal}</td>
+        `;
+
+        newRow.cells[1].textContent = studentName;
+
+        newRow.style.backgroundColor = "#e0ffe0";
+        newRow.style.fontWeight = "bold";
+
+        let rows = Array.from(table.rows).slice(1);
+
+        rows.sort((a, b) => {
+            return Number(b.cells[2].innerHTML) -
+                   Number(a.cells[2].innerHTML);
+        });
+
+        rows.forEach((row, index) => {
+
+        let position;
+
+        if (index === 0) {
+        position = "🥇 1st";
+        } else if (index === 1) {
+          position = "🥈 2nd";
+        } else if (index === 2) {
+        position = "🥉 3rd";
+        } else {
+        position = (index + 1) + "th";
+        }
+
+        row.cells[0].textContent = position;
+
+        table.appendChild(row);
+    });
+        document.getElementById("studentCount").innerHTML =
+            table.rows.length - 1;
+
+    </script>
+
+</body>
+</html>

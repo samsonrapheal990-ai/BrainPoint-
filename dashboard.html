@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BrainPoint Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0fff0;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            color: green;
+            text-align: center;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ccc;
+        }
+
+        a {
+            color: green;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>BrainPoint Dashboard</h1>
+  <a href="index.html">
+    <button>Back to Home</button>
+  </a>
+  <button onclick="logout()">Logout</button>
+    <br><br>
+
+<a href="leaderboard.html">
+    <button>🏆 View Leaderboard</button>
+<br><br>
+
+<a href="profile.html">
+    <button>👤 My Profile</button>
+</a>
+<br><br>
+<a href="settings.html">
+    <button>⚙️ Student Settings</button>
+</a>
+<br><br>
+<a href="notifications.html">
+    <button>🔔 Notifications (<span id="notificationCount">4</span>)</button>
+</a>
+<br><br>
+
+<a href="help.html">
+    <button>🆘 Student Help Centre</button>
+</a>
+  <div class="card">
+    <h2>Welcome, <span id="studentName">Student</span>!</h2>
+    <p>Welcome to your learning dashboard.</p>
+</div>
+
+<div class="card">
+    <h2>My Subjects</h2>
+    <p><a href="math.html">Mathematics</a></p>
+    <p><a href="english.html">English</a></p>
+    <p><a href="biology.html">Biology</a></p>
+    <p><a href="physics.html">Physics</a></p>
+</div>
+
+<div class="card">
+    <h2>My Progress</h2>
+  <p>Mathematics Score: <span id="overallScore">0</span></p>
+    <p>English Score: <span id="englishScore">0</span></p>
+    <p>Biology Score: <span id="biologyScore">0</span></p>
+    <p>Physics Score: <span id="physicsScore"></span></p>
+    <p>🏆 Grand Total: <span id="grandTotal">0</span></p>
+    <p>⭐ Performance Level: <span id="performanceLevel">Beginner</span></p>
+    <h3>Learning Progress</h3>
+
+<progress id="progressBar" value="0" max="20"></progress>
+
+<p><span id="progressText">0%</span> Completed</p>
+    <h3>🏆 My Achievements</h3>
+
+<p id="firstBadge">🔒 First Steps — Locked</p>
+
+<p id="secondBadge">🔒 Rising Star — Locked</p>
+
+<p id="thirdBadge">🔒 Smart Scholar — Locked</p>
+
+<p id="fourthBadge">🔒 BrainPoint Champion — Locked</p>
+  <p>Keep learning and improving every day!</p>
+</div>
+
+<div class="card">
+    <h2>Leaderboard</h2>
+    <p><a href="math.html">View Mathematics Leaderboard</a></p>
+</div>
+  <script>
+let studentName = localStorage.getItem("studentName");
+let mathScore = Number(localStorage.getItem("brainPointTotalScore")) || 0;
+document.getElementById("overallScore").innerHTML = mathScore;
+let englishScore = Number(localStorage.getItem("brainPointEnglishScore")) || 0;
+document.getElementById("englishScore").innerHTML = englishScore;
+let biologyScore = Number(localStorage.getItem("brainPointBiologyScore")) || 0;
+document.getElementById("biologyScore").innerHTML = biologyScore;  
+let physicsScore = Number(localStorage.getItem("brainPointPhysicsScore")) || 0;
+document.getElementById("physicsScore").innerHTML = physicsScore;
+let grandTotal = mathScore + englishScore + biologyScore + physicsScore;
+document.getElementById("grandTotal").innerHTML = grandTotal;  
+let progress = Math.min((grandTotal / 20) * 100, 100);
+
+document.getElementById("progressBar").value = grandTotal;
+
+document.getElementById("progressText").innerHTML =
+    Math.round(progress) + "%";
+    let performanceLevel = "Beginner";
+
+if (grandTotal >= 16) {
+    performanceLevel = "Outstanding";
+} else if (grandTotal >= 10) {
+    performanceLevel = "Excellent";
+} else if (grandTotal >= 5) {
+    performanceLevel = "Improving";
+}
+
+document.getElementById("performanceLevel").innerHTML = performanceLevel;
+  if (grandTotal >= 1) {
+    document.getElementById("firstBadge").innerHTML = "🥉 First Steps — Unlocked!";
+}
+
+if (grandTotal >= 5) {
+    document.getElementById("secondBadge").innerHTML = "🥈 Rising Star — Unlocked!";
+}
+
+if (grandTotal >= 10) {
+    document.getElementById("thirdBadge").innerHTML = "🥇 Smart Scholar — Unlocked!";
+}
+
+if (grandTotal >= 20) {
+    document.getElementById("fourthBadge").innerHTML = "🏆 BrainPoint Champion — Unlocked!";
+}
+    if (studentName) {
+    document.getElementById("studentName").innerHTML = studentName;
+}
+ function logout() {
+    localStorage.removeItem("studentName");
+    window.location.href = "login.html";
+ }
+  let notificationCount = 4;
+
+if (
+    localStorage.getItem("notificationsCleared") === "true" ||
+    localStorage.getItem("notificationsRead") === "true"
+) {
+    notificationCount = 0;
+}
+
+document.getElementById("notificationCount").innerHTML =
+    notificationCount;
+  </script>
+</body>
+</html>

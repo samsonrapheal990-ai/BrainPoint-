@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My CSS learning Journey</title>
+
+    <style>
+        body {
+              margin: 0;
+              font-family: Arial, sans-serif;
+              background-color: #f4f7f5;
+        }    
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #064e3b;
+            padding: 15px;
+        }
+
+        nav h2 {
+            color: white;
+        }
+
+        .menu {
+            display: flex;
+            gap: 15px;
+        }
+
+        .menu a {
+            color: white;
+            text-decoration: none;
+        }
+        h1 {
+            color: green;
+            font-size: 30px;
+            text-align: center;
+        }
+
+        p {
+            color: blue;
+            font-size: 18px;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+        }
+
+         body {
+            background-color: lightyellow;
+        }
+
+        h1 {
+            color: green;
+            border: 2px solid green;
+            border-radius: 10px;
+            padding: 15px;
+        }
+
+        p {
+            background-color: lightblue;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        .box {
+            background-color: lightblue;
+            width: 250px;
+            padding: 20px;
+            border: 3px solid green;
+            margin: 30px; 
+        }
+        .heading {
+            color: green;
+            text-align: center;
+        }
+
+        .paragraph {
+            color: blue;
+            font-size: 18px;
+        }
+
+        .box {
+            background-color: lightyellow;
+            padding: 20px;
+            border: 2px solid green;
+        }
+        .heading {
+            color: green;
+        }
+
+        #special-text {
+            color: red;
+            font-size: 22px;
+        }
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .box {
+    background-color: green;
+    color: white;
+    padding: 20px;
+}
+        .flex-demo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-direction: column-reverse;
+            background-color: lightyellow;
+            padding: 20px;
+            height: 150px;
+        }
+
+        .flex-item {
+            background-color: green;
+            color: white;
+            padding: 15px;
+        }
+        body {
+            background-color: lightblue;
+        }
+
+        h1 {
+            color: green;
+            text-align: center;
+        }
+
+        /* Responsive design */
+        @media (max-width: 600px) {
+        body {
+            background-color: lightyellow;
+        }
+
+        h1 {
+            font-size: 22px;
+        }
+        p {
+            font-size: 14px;
+            color: blue;
+        }
+        }
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .grid-item {
+            background-color: green;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        .grid-item {
+            background-color: green;
+            color: white;
+            padding: 25px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .grid-item:hover {
+    background-color: orange;
+    transform: scale(1.05);
+}
+        .grid-item {
+            background-color: green;
+            color: white;
+            padding: 25px;
+            transition: 0.5s;
+        }
+
+        .grid-item:hover {
+            background-color: orange;
+            transform: scale(1.1);
+        }
+        @keyframes moveBox {
+          from {
+            transform: translateX(0);
+          }
+
+          to {
+            transform: translateX(100px);
+          }
+        }
+
+        .animation-box {
+            width: 100px;
+            padding: 20px;
+            background-color: blue;
+            color: white;
+            animation: moveBox 4s infinite alternate;
+        }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: green;
+            padding: 15px;
+        }
+
+        nav h2 {
+            color: white;
+        }
+
+        .menu {
+            display: flex;
+            gap: 15px;
+        }
+
+        .menu a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .welcome {
+            background-color: lightyellow;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .welcome button {
+            background-color: green;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .courses {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            padding: 20px;
+        }
+
+        .course {
+            background-color: lightblue;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    
+    <h1>My CSS Learning Journey</h1>
+    <p>I am learning web development.</p>
+
+    <h1>My CSS Box Model</h1>
+    <div class="box">
+        I am learning CSS!
+    </div>
+
+    <h1>My CSS Practice</h1>
+    <p>I am learning web development.</p>
+
+    <h1 class="heading">My Learning Journey</h1>
+
+    <p class="paragraph">
+        I am learning how to become a web developer.
+    </p>
+
+    <div class="box">
+        Welcome to my CSS classroom!
+    </div>
+
+    <h1 class="heading">My CSS Learning</h1>
+
+    <p id="special-text">
+        I am becoming a web developer!
+    </p>
+
+    <h1>My Flexbox Lesson</h1>
+
+    <div class="container">
+        <div class="box">Box 1</div>
+        <div class="box">Box 2</div>
+        <div class="box">Box 3</div>
+    </div>
+
+    <h1>Flexbox Alignment</h1>
+
+    <div class="flex-demo">
+        <div class="flex-item">One</div>
+        <div class="flex-item">Two</div>
+        <div class="flex-item">Three</div>
+    </div>
+
+    <h1>My CSS Grid Lesson</h1>
+
+    <div class="grid-container">
+        <div class="grid-item">Mathematics</div>
+        <div class="grid-item">English</div>
+        <div class="grid-item">Biology</div>
+        <div class="grid-item">Physics</div>
+        <div class="grid-item">Chemistry</div>
+        <div class="grid-item">Computer Studies</div>
+    </div>
+
+    <h2>My First Animation</h2>
+
+    <div class="animation-box">
+        Hello!
+    </div>
+
+</body>
+</html>

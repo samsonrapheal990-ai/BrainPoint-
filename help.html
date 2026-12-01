@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BrainPoint Help Centre</title>
+    <style>
+    body {
+        font-family: Arial;
+        text-align: center;
+        background-color: #f0f4f8;
+        padding: 20px;
+    }
+
+    h1 {
+        color: darkgreen;
+    }
+
+    button {
+        background-color: darkgreen;
+        color: white;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    </style>
+</head>
+
+<body>
+
+    <h1>🆘 BrainPoint Help Centre</h1>
+
+    <p>Welcome! We're here to help you.</p>
+
+    <h2>How can we help you?</h2>
+
+    <button onclick="askQuestion()">❓ Ask a Question</button>
+    <br><br>
+    <button onclick="viewQuestions()">📋 View My Questions</button>
+    <br><br>
+
+    <button onclick="reportProblem()">🐛 Report a Problem</button>
+
+    <br><br>
+
+    <button onclick="sendFeedback()">💬 Send Feedback</button>
+
+    <br><br>
+
+    <a href="dashboard.html">
+        <button>Back to Dashboard</button>
+    </a>
+    <script>
+    function askQuestion() {
+    let question = prompt("What would you like to ask BrainPoint?");
+
+    if (question !== null && question.trim() !== "") {
+        let savedQuestions = JSON.parse(localStorage.getItem("studentQuestions")) || [];
+
+    savedQuestions.push(question);
+
+    localStorage.setItem("studentQuestions", JSON.stringify(savedQuestions));
+
+        alert("Your question has been received and saved!");
+    } else if (question !== null) {
+        alert("Please enter a question.");
+    }
+    }
+    function viewQuestions() {
+    let savedQuestions = JSON.parse(localStorage.getItem("studentQuestions")) || [];
+
+    if (savedQuestions.length === 0) {
+        alert("You have not submitted any questions yet.");
+    } else {
+        alert("Your Questions:\n\n" + savedQuestions.join("\n\n"));
+    }
+    }
+    function reportProblem() {
+    let problem = prompt("Please describe the problem you experienced:");
+
+    if (problem !== null && problem.trim() !== "") {
+        let savedProblems = JSON.parse(localStorage.getItem("studentProblems")) || [];
+
+        savedProblems.push(problem);
+
+        localStorage.setItem("studentProblems", JSON.stringify(savedProblems));
+
+        alert("Your problem report has been saved!");
+    } else if (problem !== null) {
+        alert("Please describe the problem.");
+    }
+    }
+    function sendFeedback() {
+    let feedback = prompt("Please share your feedback about BrainPoint:");
+
+    if (feedback !== null && feedback.trim() !== "") {
+        let savedFeedback = JSON.parse(localStorage.getItem("studentFeedback")) || [];
+
+        savedFeedback.push(feedback);
+
+        localStorage.setItem("studentFeedback", JSON.stringify(savedFeedback));
+
+        alert("Thank you! Your feedback has been saved.");
+    } else if (feedback !== null) {
+        alert("Please enter your feedback.");
+    }
+    }
+    </script>
+</body>
+</html>
